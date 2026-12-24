@@ -1,7 +1,7 @@
 import { exports } from 'cloudflare:workers';
 import { afterEach, describe, expect, test, vi } from 'vite-plus/test';
 
-const URL = 'https://feed.example/rss';
+const feedUrl = 'https://feed.example/rss';
 const rss = (title: string) =>
   `<rss version="2.0"><channel><title>${title}</title><item><title>a</title></item><item><title>b</title></item></channel></rss>`;
 
@@ -25,7 +25,7 @@ describe('POST /api/feed-checks', () => {
   test('returns the title and the number of articles of a feed', async () => {
     siteResponds(async () => new Response(rss('Tide')));
 
-    expect(await (await check({ url: URL })).json()).toEqual({
+    expect(await (await check({ url: feedUrl })).json()).toEqual({
       status: 'ok',
       title: 'Tide',
       articleCount: 2,
@@ -37,7 +37,7 @@ describe('POST /api/feed-checks', () => {
       '<feed xmlns="http://www.w3.org/2005/Atom"><title type="text">Tide</title><entry><title>a</title></entry></feed>';
     siteResponds(async () => new Response(atom));
 
-    expect(await (await check({ url: URL })).json()).toEqual({
+    expect(await (await check({ url: feedUrl })).json()).toEqual({
       status: 'ok',
       title: 'Tide',
       articleCount: 1,
@@ -47,9 +47,9 @@ describe('POST /api/feed-checks', () => {
   test('ignores whitespace around the URL', async () => {
     const fetch = siteResponds(async () => new Response(rss('Tide')));
 
-    await check({ url: ` ${URL}\n` });
+    await check({ url: ` ${feedUrl}\n` });
 
-    expect(fetch).toHaveBeenCalledWith(URL, expect.anything());
+    expect(fetch).toHaveBeenCalledWith(feedUrl, expect.anything());
   });
 
   test('decodes a feed by the encoding in its XML declaration', async () => {
@@ -63,7 +63,7 @@ describe('POST /api/feed-checks', () => {
     ]);
     siteResponds(async () => new Response(bytes));
 
-    expect(await (await check({ url: URL })).json()).toMatchObject({ title: '\u6d77' });
+    expect(await (await check({ url: feedUrl })).json()).toMatchObject({ title: '\u6d77' });
   });
 
   test.each([
@@ -91,7 +91,7 @@ describe('POST /api/feed-checks', () => {
   ])('reports %s', async (_, respond, expected) => {
     siteResponds(respond);
 
-    expect(await (await check({ url: URL })).json()).toEqual(expected);
+    expect(await (await check({ url: feedUrl })).json()).toEqual(expected);
   });
 
   test.each([[{}], [{ url: 'not a url' }], [{ url: 'file:///etc/passwd' }]])(

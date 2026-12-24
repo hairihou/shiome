@@ -7,9 +7,9 @@ const tokens = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8');
 type Scheme = 'light' | 'dark';
 type Palette = Map<string, string>;
 
-const SURFACES = ['background', 'selected', 'seen-background'];
+const surfaces = ['background', 'selected', 'seen-background'];
 
-const MINIMUM_CONTRAST: Record<string, Record<Scheme, number>> = {
+const minimumContrast: Record<string, Record<Scheme, number>> = {
   text: { light: 10, dark: 10 },
   primary: { light: 6.5, dark: 7.5 },
   'text-muted': { light: 5.5, dark: 5.5 },
@@ -74,8 +74,8 @@ describe.each<Scheme>(['light', 'dark'])('%s colors', (scheme) => {
   });
 
   it.each(
-    Object.entries(MINIMUM_CONTRAST).flatMap(([name, minimum]) =>
-      SURFACES.map((surface) => ({ name, surface, minimum: minimum[scheme] })),
+    Object.entries(minimumContrast).flatMap(([name, minimum]) =>
+      surfaces.map((surface) => ({ name, surface, minimum: minimum[scheme] })),
     ),
   )('$name on $surface is at least $minimum:1', ({ name, surface, minimum }) => {
     expect(contrast(palette.get(name)!, palette.get(surface)!)).toBeGreaterThanOrEqual(minimum);

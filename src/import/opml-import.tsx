@@ -7,7 +7,7 @@ import styles from './opml-import.module.css';
 import { type FeedCheckOutcome, requestFeedCheck } from './request-feed-check.ts';
 import { parseSubscriptions, type Subscription } from './subscriptions.ts';
 
-const CONCURRENT_CHECKS = 4;
+const concurrentChecks = 4;
 
 type ImportedFeed = Subscription & { outcome: FeedCheckOutcome | 'waiting' | 'checking' };
 type Phase = 'idle' | 'running' | 'done';
@@ -93,7 +93,7 @@ export function OpmlImport() {
         setOutcome(index, outcome);
       }
     };
-    await Promise.all(Array.from({ length: CONCURRENT_CHECKS }, checkRemaining));
+    await Promise.all(Array.from({ length: concurrentChecks }, checkRemaining));
     if (!signal.aborted) setPhase('done');
   };
 

@@ -16,7 +16,7 @@ declare module '@solidjs/router' {
 
 const Router = createRouter({ routes: fileRoutes(pageRoutes), links: pendingLinks });
 
-const NAVIGATION = [
+const navigation = [
   { href: '/', label: t('articles.title') },
   { href: '/feeds', label: t('feeds.title') },
 ];
@@ -38,7 +38,7 @@ function Layout(props: { children?: JSX.Element }) {
         </a>
         <LinkGroup
           label={t('navigation.label')}
-          items={NAVIGATION}
+          items={navigation}
           currentHref={location.pathname}
         />
       </header>

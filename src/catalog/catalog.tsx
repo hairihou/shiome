@@ -9,7 +9,7 @@ import { LinkGroup } from '../components/link-group.tsx';
 import { Logo } from '../components/logo.tsx';
 import styles from './catalog.module.css';
 
-const COLORS = [
+const colors = [
   'background',
   'text',
   'text-muted',
@@ -22,9 +22,9 @@ const COLORS = [
   'logo-accent',
 ];
 
-const FONT_SIZES = ['title', 'heading', 'item', 'body', 'control', 'note'];
+const fontSizes = ['title', 'heading', 'item', 'body', 'control', 'note'];
 
-const LONG_TITLE =
+const longTitle =
   '一つの見出しがとても長く、スマートフォンの幅では何行にもわたって折り返される場合に、一覧の並びと時刻の位置がどのように見えるのかを確かめるための記事';
 
 function Section(props: { heading: string; children: JSX.Element }) {
@@ -46,7 +46,7 @@ function Specimens() {
       </Section>
       <Section heading="Color">
         <ul role="list" class={styles.swatches}>
-          <For each={COLORS}>
+          <For each={colors}>
             {(name) => (
               <li>
                 <div class={styles.swatch} style={{ background: `var(--color-${name})` }} />
@@ -58,7 +58,7 @@ function Specimens() {
       </Section>
       <Section heading="Type">
         <div>
-          <For each={FONT_SIZES}>
+          <For each={fontSizes}>
             {(name) => <p style={{ 'font-size': `var(--font-size-${name})` }}>潮目を読む {name}</p>}
           </For>
         </div>
@@ -113,7 +113,7 @@ function Specimens() {
             />
             <ArticleRow
               href="#new-current"
-              title={LONG_TITLE}
+              title={longTitle}
               language="ja"
               feedTitle="活字と画面"
               publishedAt="2026-12-24T13:55:00+09:00"

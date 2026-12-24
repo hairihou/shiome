@@ -1,13 +1,17 @@
 import * as v from 'valibot';
-import { FeedCheckRequest, FeedCheckResult } from '../../shared/feed-check.ts';
+import {
+  type FeedCheckResultData,
+  FeedCheckRequestSchema,
+  FeedCheckResultSchema,
+} from '../../shared/feed-check.ts';
 
-export type FeedCheckOutcome = FeedCheckResult | { status: 'invalidUrl' | 'checkFailed' };
+export type FeedCheckOutcome = FeedCheckResultData | { status: 'invalidUrl' | 'checkFailed' };
 
 export async function requestFeedCheck(
   url: string,
   signal: AbortSignal,
 ): Promise<FeedCheckOutcome> {
-  if (!v.is(FeedCheckRequest, { url })) return { status: 'invalidUrl' };
+  if (!v.is(FeedCheckRequestSchema, { url })) return { status: 'invalidUrl' };
   try {
     const response = await fetch('/api/feed-checks', {
       method: 'POST',
@@ -15,7 +19,7 @@ export async function requestFeedCheck(
       body: JSON.stringify({ url }),
       signal,
     });
-    return v.parse(FeedCheckResult, await response.json());
+    return v.parse(FeedCheckResultSchema, await response.json());
   } catch {
     return { status: 'checkFailed' };
   }

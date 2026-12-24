@@ -1,8 +1,8 @@
 import { parseFeed } from 'feedsmith';
-import type { FeedCheckResult } from '../shared/feed-check.ts';
+import type { FeedCheckResultData } from '../shared/feed-check.ts';
 
-const TIMEOUT_MS = 15_000;
-const MAX_BYTES = 5 * 1024 * 1024;
+const timeoutMs = 15_000;
+const maxBytes = 5 * 1024 * 1024;
 
 async function readUpTo(response: Response, maxBytes: number): Promise<Uint8Array | null> {
   const chunks: Uint8Array[] = [];
@@ -34,7 +34,7 @@ function decode(bytes: Uint8Array, contentType: string | null): string {
   }
 }
 
-function parse(text: string): FeedCheckResult {
+function parse(text: string): FeedCheckResultData {
   try {
     const { format, feed } = parseFeed(text);
     const title = format === 'atom' ? feed.title?.value : feed.title;
@@ -45,7 +45,7 @@ function parse(text: string): FeedCheckResult {
   }
 }
 
-export async function checkFeed(url: string): Promise<FeedCheckResult> {
+export async function checkFeed(url: string): Promise<FeedCheckResultData> {
   try {
     const response = await fetch(url, {
       headers: {
@@ -53,13 +53,13 @@ export async function checkFeed(url: string): Promise<FeedCheckResult> {
           'application/atom+xml, application/rss+xml, application/feed+json, application/xml;q=0.9, */*;q=0.8',
         'User-Agent': 'shiome',
       },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (!response.ok) {
       await response.body?.cancel();
       return { status: 'httpError', httpStatus: response.status };
     }
-    const bytes = await readUpTo(response, MAX_BYTES);
+    const bytes = await readUpTo(response, maxBytes);
     if (!bytes) return { status: 'tooLarge' };
     return parse(decode(bytes, response.headers.get('Content-Type')));
   } catch (error) {

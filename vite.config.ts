@@ -16,8 +16,10 @@ export default defineConfig({
     settings: solidV2.settings,
     rules: {
       ...solidV2.rules,
+      'shiome/constant-naming': 'error',
       'shiome/no-component-style': 'error',
       'shiome/no-switch': 'error',
+      'shiome/valibot-naming': 'error',
       'shiome/valibot-trim': 'error',
       'vite-plus/prefer-vite-plus-imports': 'error',
     },
