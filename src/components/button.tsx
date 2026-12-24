@@ -1,13 +1,12 @@
 import type { JSX } from '@solidjs/web';
 import { omit } from 'solid-js';
 import styles from './button.module.css';
+import type { Unstyled } from './unstyled.ts';
 
 type Emphasis = { primary?: boolean };
 
-export function Button(
-  props: Emphasis & Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'class'>,
-) {
-  const attributes = omit(props, 'primary');
+export function Button(props: Emphasis & Unstyled<JSX.ButtonHTMLAttributes<HTMLButtonElement>>) {
+  const attributes = omit(props, 'primary', 'class', 'style');
   return (
     <button
       type="button"

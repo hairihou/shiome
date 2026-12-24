@@ -1,16 +1,16 @@
 import type { JSX } from '@solidjs/web';
 import { createUniqueId, omit } from 'solid-js';
 import styles from './field.module.css';
+import type { Unstyled } from './unstyled.ts';
 
 export function Field(
-  props: { label: string; error: string | undefined } & Omit<
-    JSX.InputHTMLAttributes<HTMLInputElement>,
-    'aria-describedby' | 'aria-invalid' | 'class' | 'id'
+  props: { label: string; error: string | undefined } & Unstyled<
+    Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'aria-describedby' | 'aria-invalid' | 'id'>
   >,
 ) {
   const inputId = createUniqueId();
   const errorId = createUniqueId();
-  const attributes = omit(props, 'label', 'error');
+  const attributes = omit(props, 'label', 'error', 'class', 'style');
   return (
     <div class={styles.field}>
       <label for={inputId} class={styles.label}>

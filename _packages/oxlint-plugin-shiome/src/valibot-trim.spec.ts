@@ -1,6 +1,6 @@
 import { RuleTester } from 'vite-plus/lint/plugins-dev';
 import { describe, it } from 'vite-plus/test';
-import plugin from './index.ts';
+import { valibotTrim } from './valibot-trim.ts';
 
 RuleTester.describe = describe;
 RuleTester.it = it;
@@ -8,7 +8,7 @@ RuleTester.it = it;
 const namespace = (schema: string) => `import * as v from 'valibot'; ${schema};`;
 const errors = [{ messageId: 'missingTrim' }];
 
-new RuleTester().run('valibot-trim', plugin.rules['valibot-trim'], {
+new RuleTester().run('valibot-trim', valibotTrim, {
   valid: [
     namespace('v.pipe(v.string(), v.trim())'),
     namespace('v.object({ url: v.pipe(v.string(), v.trim(), v.url()) })'),

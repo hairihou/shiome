@@ -229,6 +229,7 @@ Components are in `src/components/` and their CSS variables are in `@src/styles/
 ## Do's and Don'ts
 
 - Do change a token here and in `tokens.css` together.
+- Do change how a component looks through a variant prop. Components accept no `class` or `style`, and lint rejects them.
 - Do add a component only when a screen needs it, and add it to the catalog.
 - Do meet WCAG 2.2 AA in both color schemes.
 - Do put `role="list"` on a list without markers. The reset removes the markers, and Safari otherwise stops announcing it as a list.
