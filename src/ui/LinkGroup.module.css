@@ -1,0 +1,27 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--size-control);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-control);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-control);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-text);
+  }
+
+  &[aria-current] {
+    background: var(--color-selected);
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.375em;
+  }
+}

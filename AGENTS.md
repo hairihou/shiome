@@ -87,6 +87,7 @@ Also:
 
 ## Pointers
 
+- Visual design: `DESIGN.md`. Screens, data, and fetching: `docs/architecture.md`.
 - Full reference: `node_modules/solid-js/CHEATSHEET.md`; the same text is
   the `solid-2.0-cheatsheet` skill in `node_modules/solid-js/skills/`.
 - Diagnostics: dev builds print `[CODE] message` plus an `in <App> › …`

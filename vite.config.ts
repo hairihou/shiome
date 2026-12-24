@@ -13,12 +13,14 @@ export default defineConfig({
     options: { typeAware: true, typeCheck: true },
   },
   plugins: lazyPlugins(() => [solid(), cloudflare()]),
+  build: { assetsInlineLimit: (filePath) => (/\.woff2?$/.test(filePath) ? false : undefined) },
   test: {
     projects: [
       {
         plugins: [cloudflareTest({ config: true })],
-        test: { name: 'worker', include: ['test/**/*.test.ts'] },
+        test: { name: 'worker', include: ['test/**/*.spec.ts'] },
       },
+      { test: { name: 'ui', include: ['src/**/*.spec.ts'] } },
     ],
   },
 });

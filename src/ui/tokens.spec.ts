@@ -1,0 +1,95 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vite-plus/test';
+
+const design = readFileSync(new URL('../../DESIGN.md', import.meta.url), 'utf8');
+const tokens = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8');
+
+type Scheme = 'light' | 'dark';
+type Palette = Map<string, string>;
+
+const SURFACES = ['background', 'selected', 'seen-background'];
+
+const MINIMUM_CONTRAST: Record<string, Record<Scheme, number>> = {
+  text: { light: 10, dark: 10 },
+  primary: { light: 6.5, dark: 7.5 },
+  'text-muted': { light: 5.5, dark: 5.5 },
+  error: { light: 5.5, dark: 5.5 },
+  'control-border': { light: 3, dark: 3 },
+};
+
+function cssPalettes(): Record<Scheme, Palette> {
+  const declarations = [
+    ...tokens.matchAll(/--color-([\w-]+):\s*light-dark\(\s*(oklch\([^)]+\)),\s*(oklch\([^)]+\))/g),
+  ];
+  return {
+    light: new Map(declarations.map(([, name, light]) => [name, light])),
+    dark: new Map(declarations.map(([, name, , dark]) => [name, dark])),
+  };
+}
+
+function documentedPalette(scheme: Scheme): Palette {
+  const block = design.match(new RegExp(`^  ${scheme}:\\n((?:    .+\\n)+)`, 'm'))?.[1] ?? '';
+  return new Map(
+    [...block.matchAll(/^ {4}([\w-]+): '(.+)'$/gm)].map(([, name, value]) => [name, value]),
+  );
+}
+
+function linearRgb(color: string) {
+  const [lightness, chroma, hue] = color.match(/[\d.]+/g)!.map(Number);
+  const a = chroma * Math.cos((hue * Math.PI) / 180);
+  const b = chroma * Math.sin((hue * Math.PI) / 180);
+  const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  return [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ];
+}
+
+function luminance(color: string) {
+  const [red, green, blue] = linearRgb(color);
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+}
+
+function contrast(first: string, second: string) {
+  const [darker, lighter] = [luminance(first), luminance(second)].sort((a, b) => a - b);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+describe.each<Scheme>(['light', 'dark'])('%s colors', (scheme) => {
+  const palette = cssPalettes()[scheme];
+
+  it('match DESIGN.md', () => {
+    expect(palette.size).toBeGreaterThan(0);
+    expect(palette).toEqual(documentedPalette(scheme));
+  });
+
+  it.each([...palette])('%s is inside sRGB', (_name, color) => {
+    for (const channel of linearRgb(color)) {
+      expect(channel).toBeGreaterThanOrEqual(-0.0001);
+      expect(channel).toBeLessThanOrEqual(1.0001);
+    }
+  });
+
+  it.each(
+    Object.entries(MINIMUM_CONTRAST).flatMap(([name, minimum]) =>
+      SURFACES.map((surface) => ({ name, surface, minimum: minimum[scheme] })),
+    ),
+  )('$name on $surface is at least $minimum:1', ({ name, surface, minimum }) => {
+    expect(contrast(palette.get(name)!, palette.get(surface)!)).toBeGreaterThanOrEqual(minimum);
+  });
+
+  it('logo-accent on background reaches its target', () => {
+    expect(
+      contrast(palette.get('logo-accent')!, palette.get('background')!),
+    ).toBeGreaterThanOrEqual({ light: 3, dark: 5 }[scheme]);
+  });
+
+  it('on-primary on primary is at least 4.5:1', () => {
+    expect(contrast(palette.get('on-primary')!, palette.get('primary')!)).toBeGreaterThanOrEqual(
+      4.5,
+    );
+  });
+});
