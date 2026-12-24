@@ -18,6 +18,10 @@ p {
 
 a {
   color: var(--color-primary);
+
+  &[data-pending] {
+    cursor: progress;
+  }
 }
 
 :focus-visible {

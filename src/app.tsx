@@ -1,4 +1,4 @@
-import { createRouter, useLocation, useRouteMatches } from '@solidjs/router';
+import { createRouter, pendingLinks, useLocation, useRouteMatches } from '@solidjs/router';
 import { fileRoutes } from '@solidjs/router/fs';
 import type { JSX } from '@solidjs/web';
 import { createEffect, Loading } from 'solid-js';
@@ -13,7 +13,7 @@ declare module '@solidjs/router' {
   }
 }
 
-const Router = createRouter({ routes: fileRoutes(pageRoutes) });
+const Router = createRouter({ routes: fileRoutes(pageRoutes), links: pendingLinks });
 
 const NAVIGATION = [
   { href: '/', label: '記事' },
