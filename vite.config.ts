@@ -8,9 +8,17 @@ import { defineConfig, lazyPlugins } from 'vite-plus';
 export default defineConfig({
   fmt: { singleQuote: true, sortPackageJson: { sortScripts: true } },
   lint: {
-    jsPlugins: ['eslint-plugin-solid', { name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
+    jsPlugins: [
+      'eslint-plugin-solid',
+      'oxlint-plugin-shiome',
+      { name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' },
+    ],
     settings: solidV2.settings,
-    rules: { ...solidV2.rules, 'vite-plus/prefer-vite-plus-imports': 'error' },
+    rules: {
+      ...solidV2.rules,
+      'shiome/valibot-trim': 'error',
+      'vite-plus/prefer-vite-plus-imports': 'error',
+    },
     options: { typeAware: true, typeCheck: true },
   },
   plugins: lazyPlugins(() => [solid(), fileRoutes(), cloudflare()]),
@@ -21,6 +29,7 @@ export default defineConfig({
         test: { name: 'worker', include: ['worker/**/*.spec.ts'] },
       },
       { test: { name: 'ui', include: ['src/**/*.spec.ts'] } },
+      { test: { name: 'packages', include: ['_packages/**/*.spec.ts'] } },
     ],
   },
 });

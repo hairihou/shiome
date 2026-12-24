@@ -44,6 +44,14 @@ describe('POST /api/feed-checks', () => {
     });
   });
 
+  test('ignores whitespace around the URL', async () => {
+    const fetch = siteResponds(async () => new Response(rss('Tide')));
+
+    await check({ url: ` ${URL}\n` });
+
+    expect(fetch).toHaveBeenCalledWith(URL, expect.anything());
+  });
+
   test('decodes a feed by the encoding in its XML declaration', async () => {
     const shiftJisSea = [0x8a, 0x43];
     const [before, after] = `<?xml version="1.0" encoding="Shift_JIS"?>${rss('|')}`.split('|');

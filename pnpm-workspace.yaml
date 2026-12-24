@@ -1,3 +1,7 @@
+packages:
+  - '.'
+  - '_packages/*'
+
 strictPeerDependencies: true
 
 catalog:
