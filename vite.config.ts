@@ -18,7 +18,7 @@ export default defineConfig({
     projects: [
       {
         plugins: [cloudflareTest({ config: true })],
-        test: { name: 'worker', include: ['test/**/*.spec.ts'] },
+        test: { name: 'worker', include: ['worker/**/*.spec.ts'] },
       },
       { test: { name: 'ui', include: ['src/**/*.spec.ts'] } },
     ],
