@@ -8,7 +8,7 @@ steps {
 hooks {
   ["commit-msg"] {
     steps {
-      ["check_conventional_commit"] = Builtins.check_conventional_commit
+      ["conventional-commit"] = Builtins.check_conventional_commit
     }
   }
 }
