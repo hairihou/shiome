@@ -1,5 +1,5 @@
 import { For } from 'solid-js';
-import styles from './LinkGroup.module.css';
+import styles from './link-group.module.css';
 
 export type LinkGroupItem = { href: string; label: string };
 

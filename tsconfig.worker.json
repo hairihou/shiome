@@ -4,5 +4,5 @@
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.worker.tsbuildinfo",
     "types": ["@cloudflare/vitest-plugin/types"]
   },
-  "include": ["worker", "test", "cloudflare.config.ts", ".cloudflare/types"]
+  "include": ["worker", "shared", "test", "cloudflare.config.ts", ".cloudflare/types"]
 }

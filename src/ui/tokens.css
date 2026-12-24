@@ -12,7 +12,7 @@
   --color-error: light-dark(oklch(0.47 0.16 25), oklch(0.79 0.09 25));
   --color-logo-accent: light-dark(oklch(0.66 0.05 220), oklch(0.63 0.05 220));
 
-  --font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  --font-family: system-ui, sans-serif;
   --font-size-note: 0.8125rem;
   --font-size-control: 0.875rem;
   --font-size-body: 1rem;

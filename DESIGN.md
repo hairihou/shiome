@@ -30,37 +30,37 @@ colors:
     logo-accent: 'oklch(0.63 0.05 220)'
 typography:
   title:
-    fontFamily: Zen Kaku Gothic New
+    fontFamily: system-ui
     fontSize: 2rem
     fontWeight: 700
     lineHeight: 1.5
   heading:
-    fontFamily: Zen Kaku Gothic New
+    fontFamily: system-ui
     fontSize: 1.5rem
     fontWeight: 700
     lineHeight: 1.5
   item:
-    fontFamily: Zen Kaku Gothic New
+    fontFamily: system-ui
     fontSize: 1.125rem
     fontWeight: 400
     lineHeight: 1.5
   item-unread:
-    fontFamily: Zen Kaku Gothic New
+    fontFamily: system-ui
     fontSize: 1.125rem
     fontWeight: 700
     lineHeight: 1.5
   body:
-    fontFamily: Zen Kaku Gothic New
+    fontFamily: system-ui
     fontSize: 1rem
     fontWeight: 400
     lineHeight: 1.8
   control:
-    fontFamily: Zen Kaku Gothic New
+    fontFamily: system-ui
     fontSize: 0.875rem
     fontWeight: 400
     lineHeight: 1.5
   note:
-    fontFamily: Zen Kaku Gothic New
+    fontFamily: system-ui
     fontSize: 0.8125rem
     fontWeight: 400
     lineHeight: 1.5
@@ -188,7 +188,7 @@ An unread article below the boundary therefore keeps its dark, bold title. Light
 
 ## Typography
 
-Zen Kaku Gothic New is the only typeface, self-hosted in weights 400 and 700. Line heights are set for Japanese text.
+The interface uses the system font in weights 400 and 700, and no web font is downloaded. The wordmark is drawn as paths, so it looks the same everywhere. Line heights are set for Japanese text.
 
 ## Layout
 
@@ -208,7 +208,7 @@ Buttons and links in a group are pills. Fields have a small radius. Regions and 
 ## Voice & Content Strategy
 
 - The interface is written in Japanese, in short and plain phrases.
-- The interface is in Japanese. Use one word for each object (article, feed, folder) on every screen.
+- Use one word for each object (article, feed, folder) on every screen.
 - Buttons name what they do, such as "Mark as read".
 - The "Read more" link always opens the original site in a new tab.
 - An error says what to do next.
@@ -217,12 +217,14 @@ Buttons and links in a group are pills. Fields have a small radius. Regions and 
 
 Components are in `src/ui/` and their CSS variables are in `@src/ui/tokens.css`. Run `pnpm dev` and open `/catalog` to see them in both color schemes.
 
-- **Logo:** `@src/ui/Logo.tsx`, the mark and the wordmark as one SVG. `public/favicon.svg` uses the paths of the mark
-- **Button, ExternalLink:** `@src/ui/Button.tsx`
-- **LinkGroup:** `@src/ui/LinkGroup.tsx`, for navigation and for filters held in the URL
-- **Field:** `@src/ui/Field.tsx`, with space reserved for its error
-- **ArticleList, ArticleRow, EarlierArticles:** `@src/ui/ArticleList.tsx`
-- **ArticlePreview:** `@src/ui/ArticlePreview.tsx`
+- **Logo:** `@src/ui/logo.tsx`, the mark and the wordmark as one SVG. `public/favicon.svg` uses the paths of the mark
+- **Button, ExternalLink:** `@src/ui/button.tsx`
+- **Page:** `@src/ui/page.tsx`, the main region and its heading
+- **LinkGroup:** `@src/ui/link-group.tsx`, for navigation and for filters held in the URL
+- **Field:** `@src/ui/field.tsx`, with space reserved for its error
+- **ArticleList, ArticleRow, EarlierArticles:** `@src/ui/article-list.tsx`
+- **ArticlePreview:** `@src/ui/article-preview.tsx`
+- **FeedList, FeedRow:** `@src/ui/feed-list.tsx`
 
 ## Do's and Don'ts
 

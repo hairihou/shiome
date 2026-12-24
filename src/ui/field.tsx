@@ -1,6 +1,6 @@
 import type { JSX } from '@solidjs/web';
 import { createUniqueId, omit } from 'solid-js';
-import styles from './Field.module.css';
+import styles from './field.module.css';
 
 export function Field(
   props: { label: string; error: string | undefined } & Omit<

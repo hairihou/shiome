@@ -2,6 +2,7 @@ import { cloudflare } from '@cloudflare/vite-plugin';
 import { cloudflareTest } from '@cloudflare/vitest-plugin';
 import solid from '@solidjs/vite-plugin';
 import solidV2 from 'eslint-plugin-solid/configs/v2';
+import { fileRoutes } from 'filesystem-routing/vite';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
 export default defineConfig({
@@ -12,8 +13,7 @@ export default defineConfig({
     rules: { ...solidV2.rules, 'vite-plus/prefer-vite-plus-imports': 'error' },
     options: { typeAware: true, typeCheck: true },
   },
-  plugins: lazyPlugins(() => [solid(), cloudflare()]),
-  build: { assetsInlineLimit: (filePath) => (/\.woff2?$/.test(filePath) ? false : undefined) },
+  plugins: lazyPlugins(() => [solid(), fileRoutes(), cloudflare()]),
   test: {
     projects: [
       {

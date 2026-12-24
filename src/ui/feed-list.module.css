@@ -1,0 +1,40 @@
+.list,
+.folders {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  padding: var(--space-3) var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-note);
+  line-height: var(--line-height-heading);
+}
+
+.title {
+  color: var(--color-text);
+  font-size: var(--font-size-item);
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--space-4);
+}
+
+.folders {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
+}
+
+.status {
+  min-block-size: 1.5em;
+  margin-inline-start: auto;
+}
+
+.failed {
+  color: var(--color-error);
+}

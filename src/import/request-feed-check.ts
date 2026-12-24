@@ -1,0 +1,22 @@
+import * as v from 'valibot';
+import { FeedCheckRequest, FeedCheckResult } from '../../shared/feed-check.ts';
+
+export type FeedCheckOutcome = FeedCheckResult | { status: 'invalidUrl' | 'checkFailed' };
+
+export async function requestFeedCheck(
+  url: string,
+  signal: AbortSignal,
+): Promise<FeedCheckOutcome> {
+  if (!v.is(FeedCheckRequest, { url })) return { status: 'invalidUrl' };
+  try {
+    const response = await fetch('/api/feed-checks', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url }),
+      signal,
+    });
+    return v.parse(FeedCheckResult, await response.json());
+  } catch {
+    return { status: 'checkFailed' };
+  }
+}

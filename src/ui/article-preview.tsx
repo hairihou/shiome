@@ -1,6 +1,6 @@
 import type { JSX } from '@solidjs/web';
-import styles from './ArticlePreview.module.css';
-import { ExternalLink } from './Button.tsx';
+import styles from './article-preview.module.css';
+import { ExternalLink } from './button.tsx';
 
 export function ArticlePreview(props: {
   title: string;

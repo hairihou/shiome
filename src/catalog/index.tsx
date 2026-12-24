@@ -1,7 +1,7 @@
 /* @refresh reload */
 import { render } from '@solidjs/web';
 import '../ui/base.css';
-import { Catalog } from './Catalog.tsx';
+import { Catalog } from './catalog.tsx';
 
 const root = document.getElementById('root');
 

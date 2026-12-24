@@ -22,6 +22,7 @@ Used on desktop (keyboard) and phone (touch).
 - The unfiltered list marks where the previous visit ended. Articles above the line arrived since then.
 - On desktop the article preview opens beside or inside the list. On phone it is its own view.
 - A folder is a label on a feed, not a screen. A feed can have several.
+- Each file in `src/routes/` is a screen, and its name is the URL.
 - The main navigation has two entries: Articles and Feeds.
 
 | Object          | Actions                                         |
@@ -64,7 +65,7 @@ Search covers titles and excerpts. It uses SQLite FTS5 with the trigram tokenize
 ### OPML import
 
 1. The user picks a file, and the browser parses it.
-2. The browser sends feeds to the API one at a time, and the result of each is shown in the list.
+2. The browser sends one feed per request, four requests at a time, and the result of each is shown in the list.
 
 A feed listed under several folders is imported once with all of them.
 

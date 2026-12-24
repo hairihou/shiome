@@ -1,12 +1,13 @@
 import type { JSX } from '@solidjs/web';
 import { For } from 'solid-js';
-import { ArticleList, ArticleRow, EarlierArticles } from '../ui/ArticleList.tsx';
-import { ArticlePreview } from '../ui/ArticlePreview.tsx';
-import { Button, ExternalLink } from '../ui/Button.tsx';
-import { Field } from '../ui/Field.tsx';
-import { LinkGroup } from '../ui/LinkGroup.tsx';
-import { Logo } from '../ui/Logo.tsx';
-import styles from './Catalog.module.css';
+import { ArticleList, ArticleRow, EarlierArticles } from '../ui/article-list.tsx';
+import { ArticlePreview } from '../ui/article-preview.tsx';
+import { Button, ExternalLink } from '../ui/button.tsx';
+import { FeedList, FeedRow } from '../ui/feed-list.tsx';
+import { Field } from '../ui/field.tsx';
+import { LinkGroup } from '../ui/link-group.tsx';
+import { Logo } from '../ui/logo.tsx';
+import styles from './catalog.module.css';
 
 const COLORS = [
   'background',
@@ -176,6 +177,26 @@ function Specimens() {
           originalUrl="https://example.com/"
           actions={<Button>未読に戻す</Button>}
         />
+      </Section>
+      <Section heading="FeedList">
+        <div class={styles.wide}>
+          <FeedList>
+            <FeedRow
+              title="週刊CSS"
+              url="https://css.example/feed"
+              folders={['開発', 'デザイン']}
+              status="記事20件"
+              failed={false}
+            />
+            <FeedRow
+              title="港の開発日誌"
+              url="https://port.example/a/very/long/path/that/keeps/going/until/it/wraps/onto/the/next/line/rss.xml"
+              folders={[]}
+              status="サイトがエラーを返しました（404）"
+              failed
+            />
+          </FeedList>
+        </div>
       </Section>
     </div>
   );

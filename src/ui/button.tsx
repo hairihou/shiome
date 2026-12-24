@@ -1,6 +1,6 @@
 import type { JSX } from '@solidjs/web';
 import { omit } from 'solid-js';
-import styles from './Button.module.css';
+import styles from './button.module.css';
 
 type Emphasis = { primary?: boolean };
 
