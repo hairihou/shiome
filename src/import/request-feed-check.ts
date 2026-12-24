@@ -7,11 +7,13 @@ import {
 
 export type FeedCheckOutcome = FeedCheckResultData | { status: 'invalidUrl' | 'checkFailed' };
 
-export async function requestFeedCheck(
+export const requestFeedCheck = async (
   url: string,
   signal: AbortSignal,
-): Promise<FeedCheckOutcome> {
-  if (!v.is(FeedCheckRequestSchema, { url })) return { status: 'invalidUrl' };
+): Promise<FeedCheckOutcome> => {
+  if (!v.is(FeedCheckRequestSchema, { url })) {
+    return { status: 'invalidUrl' };
+  }
   try {
     const response = await fetch('/api/feed-checks', {
       method: 'POST',
@@ -23,4 +25,4 @@ export async function requestFeedCheck(
   } catch {
     return { status: 'checkFailed' };
   }
-}
+};

@@ -2,17 +2,17 @@ import type { JSX } from '@solidjs/web';
 import { For, Show } from 'solid-js';
 import styles from './feed-list.module.css';
 
-export function FeedList(props: { children: JSX.Element }) {
+export const FeedList = (props: { children: JSX.Element }) => {
   return <ul role="list">{props.children}</ul>;
-}
+};
 
-export function FeedRow(props: {
+export const FeedRow = (props: {
   title: string;
   url: string;
   folders: readonly string[];
   status: string;
   failed: boolean;
-}) {
+}) => {
   return (
     <li class={styles.row}>
       <p class={styles.title}>{props.title}</p>
@@ -27,4 +27,4 @@ export function FeedRow(props: {
       </div>
     </li>
   );
-}
+};

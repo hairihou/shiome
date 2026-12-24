@@ -19,15 +19,21 @@ export const valibotNaming = defineRule({
   create(context) {
     return {
       VariableDeclarator(node) {
-        if (node.id.type !== 'Identifier' || node.init?.type !== 'CallExpression') return;
+        if (node.id.type !== 'Identifier' || node.init?.type !== 'CallExpression') {
+          return;
+        }
         const called = /^v\.(\w+)$/.exec(context.sourceCode.getText(node.init.callee))?.[1];
-        if (!called || nonSchemaFunctions.test(called)) return;
+        if (!called || nonSchemaFunctions.test(called)) {
+          return;
+        }
         if (!/^[A-Z]\w*Schema$/.test(node.id.name)) {
           context.report({ node: node.id, messageId: 'schema', data: { name: node.id.name } });
         }
       },
       TSTypeAliasDeclaration(node) {
-        if (node.typeAnnotation.type !== 'TSTypeReference') return;
+        if (node.typeAnnotation.type !== 'TSTypeReference') {
+          return;
+        }
         const suffix = typeSuffixes[context.sourceCode.getText(node.typeAnnotation.typeName)];
         if (suffix && !suffix.test(node.id.name)) {
           context.report({ node: node.id, messageId: 'type', data: { name: node.id.name } });

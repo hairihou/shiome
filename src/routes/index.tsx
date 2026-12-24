@@ -3,7 +3,7 @@ import type { RouteDefinition } from '@solidjs/router';
 import { Page } from '../components/page.tsx';
 import { t } from '../i18n/translate.ts';
 
-export const route = { info: { title: 'articles.title' } } satisfies RouteDefinition;
+export const route = { info: { title: t('articles.title') } } satisfies RouteDefinition;
 
 export default function Articles() {
   return (

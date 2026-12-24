@@ -3,7 +3,7 @@ import { t } from '../i18n/translate.ts';
 import styles from './article-preview.module.css';
 import { ExternalLink } from './button.tsx';
 
-export function ArticlePreview(props: {
+export const ArticlePreview = (props: {
   title: string;
   language: string | undefined;
   feedTitle: string;
@@ -12,7 +12,7 @@ export function ArticlePreview(props: {
   excerpt: string;
   originalUrl: string;
   actions: JSX.Element;
-}) {
+}) => {
   return (
     <article class={styles.preview}>
       <h1 class={styles.title} lang={props.language}>
@@ -32,4 +32,4 @@ export function ArticlePreview(props: {
       </div>
     </article>
   );
-}
+};

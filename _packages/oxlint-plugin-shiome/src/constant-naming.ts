@@ -15,13 +15,17 @@ export const constantNaming = defineRule({
   create(context) {
     return {
       VariableDeclarator(node) {
-        if (node.id.type !== 'Identifier' || node.parent.type !== 'VariableDeclaration') return;
+        if (node.id.type !== 'Identifier' || node.parent.type !== 'VariableDeclaration') {
+          return;
+        }
         const { name } = node.id;
         if (/^[A-Z][A-Z0-9_]+$/.test(name)) {
           context.report({ node: node.id, messageId: 'upperCase', data: { name } });
           return;
         }
-        if (!/^[A-Z]/.test(name) || buildsNamedValue(node.init)) return;
+        if (!/^[A-Z]/.test(name) || buildsNamedValue(node.init)) {
+          return;
+        }
         const value = node.init ? context.sourceCode.getText(node.init) : '';
         if (!/^\{[^]*\} as const$/.test(value)) {
           context.report({ node: node.id, messageId: 'reservedPascalCase', data: { name } });

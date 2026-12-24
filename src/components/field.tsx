@@ -3,11 +3,11 @@ import { createUniqueId, omit } from 'solid-js';
 import styles from './field.module.css';
 import type { Unstyled } from './unstyled.ts';
 
-export function Field(
+export const Field = (
   props: { label: string; error: string | undefined } & Unstyled<
     Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'aria-describedby' | 'aria-invalid' | 'id'>
   >,
-) {
+) => {
   const inputId = createUniqueId();
   const errorId = createUniqueId();
   const attributes = omit(props, 'label', 'error', 'class', 'style');
@@ -28,4 +28,4 @@ export function Field(
       </p>
     </div>
   );
-}
+};

@@ -3,11 +3,11 @@ import { createUniqueId, Show } from 'solid-js';
 import { t } from '../i18n/translate.ts';
 import styles from './article-list.module.css';
 
-export function ArticleList(props: { children: JSX.Element }) {
+export const ArticleList = (props: { children: JSX.Element }) => {
   return <ul role="list">{props.children}</ul>;
-}
+};
 
-export function ArticleRow(props: {
+export const ArticleRow = (props: {
   href: string;
   title: string;
   language: string | undefined;
@@ -16,7 +16,7 @@ export function ArticleRow(props: {
   publishedLabel: string;
   unread: boolean;
   current: boolean;
-}) {
+}) => {
   return (
     <li>
       <a
@@ -39,9 +39,9 @@ export function ArticleRow(props: {
       </a>
     </li>
   );
-}
+};
 
-export function EarlierArticles(props: { children: JSX.Element }) {
+export const EarlierArticles = (props: { children: JSX.Element }) => {
   const headingId = createUniqueId();
   return (
     <section class={styles.earlier} aria-labelledby={headingId}>
@@ -54,4 +54,4 @@ export function EarlierArticles(props: { children: JSX.Element }) {
       <ArticleList>{props.children}</ArticleList>
     </section>
   );
-}
+};

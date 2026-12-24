@@ -13,9 +13,13 @@ export const noComponentStyle = defineRule({
   create(context) {
     return {
       JSXAttribute(node) {
-        if (node.name.type !== 'JSXIdentifier' || !styleAttributes.has(node.name.name)) return;
+        if (node.name.type !== 'JSXIdentifier' || !styleAttributes.has(node.name.name)) {
+          return;
+        }
         const element = node.parent;
-        if (element.type !== 'JSXOpeningElement') return;
+        if (element.type !== 'JSXOpeningElement') {
+          return;
+        }
         const isComponent =
           element.name.type === 'JSXMemberExpression' ||
           (element.name.type === 'JSXIdentifier' && /^[A-Z]/.test(element.name.name));

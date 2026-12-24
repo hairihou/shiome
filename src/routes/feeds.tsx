@@ -3,7 +3,7 @@ import { Page } from '../components/page.tsx';
 import { t } from '../i18n/translate.ts';
 import { OpmlImport } from '../import/opml-import.tsx';
 
-export const route = { info: { title: 'feeds.title' } } satisfies RouteDefinition;
+export const route = { info: { title: t('feeds.title') } } satisfies RouteDefinition;
 
 export default function Feeds() {
   return (

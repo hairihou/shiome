@@ -11,8 +11,12 @@ export const valibotTrim = defineRule({
 
     const calledFunction = (node: unknown): string | undefined => {
       const { type, callee } = node as { type?: string; callee?: Callee };
-      if (type !== 'CallExpression' || !callee) return undefined;
-      if (callee.type === 'Identifier') return functions.get(callee.name ?? '');
+      if (type !== 'CallExpression' || !callee) {
+        return undefined;
+      }
+      if (callee.type === 'Identifier') {
+        return functions.get(callee.name ?? '');
+      }
       if (callee.type !== 'MemberExpression' || !namespaces.has(callee.object?.name ?? '')) {
         return undefined;
       }
@@ -21,23 +25,31 @@ export const valibotTrim = defineRule({
 
     return {
       ImportDeclaration(node) {
-        if (node.source.value !== 'valibot') return;
+        if (node.source.value !== 'valibot') {
+          return;
+        }
         for (const specifier of node.specifiers) {
-          if (specifier.type === 'ImportNamespaceSpecifier') namespaces.add(specifier.local.name);
+          if (specifier.type === 'ImportNamespaceSpecifier') {
+            namespaces.add(specifier.local.name);
+          }
           if (specifier.type === 'ImportSpecifier' && specifier.imported.type === 'Identifier') {
             functions.set(specifier.local.name, specifier.imported.name);
           }
         }
       },
       CallExpression(node) {
-        if (calledFunction(node) !== 'string') return;
+        if (calledFunction(node) !== 'string') {
+          return;
+        }
         const { parent } = node;
         const isTrimmed =
           parent.type === 'CallExpression' &&
           ['pipe', 'pipeAsync'].includes(calledFunction(parent) ?? '') &&
           parent.arguments[0] === node &&
           calledFunction(parent.arguments[1] ?? {}) === 'trim';
-        if (!isTrimmed) context.report({ node, messageId: 'missingTrim' });
+        if (!isTrimmed) {
+          context.report({ node, messageId: 'missingTrim' });
+        }
       },
     };
   },

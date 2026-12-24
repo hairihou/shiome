@@ -17,7 +17,7 @@ const minimumContrast: Record<string, Record<Scheme, number>> = {
   'control-border': { light: 3, dark: 3 },
 };
 
-function cssPalettes(): Record<Scheme, Palette> {
+const cssPalettes = (): Record<Scheme, Palette> => {
   const declarations = [
     ...tokens.matchAll(/--color-([\w-]+):\s*light-dark\(\s*(oklch\([^)]+\)),\s*(oklch\([^)]+\))/g),
   ];
@@ -25,17 +25,17 @@ function cssPalettes(): Record<Scheme, Palette> {
     light: new Map(declarations.map(([, name, light]) => [name, light])),
     dark: new Map(declarations.map(([, name, , dark]) => [name, dark])),
   };
-}
+};
 
-function documentedPalette(scheme: Scheme): Palette {
+const documentedPalette = (scheme: Scheme): Palette => {
   const block = design.match(new RegExp(`^  ${scheme}:\\n((?:    .+\\n)+)`, 'm'))?.[1] ?? '';
   return new Map(
     [...block.matchAll(/^ {4}([\w-]+): '(.+)'$/gm)].map(([, name, value]) => [name, value]),
   );
-}
+};
 
-function linearRgb(color: string) {
-  const [lightness, chroma, hue] = color.match(/[\d.]+/g)!.map(Number);
+const linearRgb = (color: string) => {
+  const [lightness, chroma, hue] = color.match(/[\d.]+/g)!.map(Number.parseFloat);
   const a = chroma * Math.cos((hue * Math.PI) / 180);
   const b = chroma * Math.sin((hue * Math.PI) / 180);
   const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
@@ -46,17 +46,17 @@ function linearRgb(color: string) {
     -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
     -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
   ];
-}
+};
 
-function luminance(color: string) {
+const luminance = (color: string) => {
   const [red, green, blue] = linearRgb(color);
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
-}
+};
 
-function contrast(first: string, second: string) {
+const contrast = (first: string, second: string) => {
   const [darker, lighter] = [luminance(first), luminance(second)].sort((a, b) => a - b);
   return (lighter + 0.05) / (darker + 0.05);
-}
+};
 
 describe.each<Scheme>(['light', 'dark'])('%s colors', (scheme) => {
   const palette = cssPalettes()[scheme];

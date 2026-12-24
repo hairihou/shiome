@@ -9,7 +9,9 @@ app.get('/health', (c) => c.json({ status: 'ok' }));
 
 app.post('/feed-checks', async (c) => {
   const request = v.safeParse(FeedCheckRequestSchema, await c.req.json().catch(() => undefined));
-  if (!request.success) return c.json({ error: 'invalid request' }, 400);
+  if (!request.success) {
+    return c.json({ error: 'invalid request' }, 400);
+  }
   return c.json(await checkFeed(request.output.url));
 });
 

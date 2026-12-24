@@ -5,7 +5,7 @@ import type { Unstyled } from './unstyled.ts';
 
 type Emphasis = { primary?: boolean };
 
-export function Button(props: Emphasis & Unstyled<JSX.ButtonHTMLAttributes<HTMLButtonElement>>) {
+export const Button = (props: Emphasis & Unstyled<JSX.ButtonHTMLAttributes<HTMLButtonElement>>) => {
   const attributes = omit(props, 'primary', 'class', 'style');
   return (
     <button
@@ -14,9 +14,9 @@ export function Button(props: Emphasis & Unstyled<JSX.ButtonHTMLAttributes<HTMLB
       class={[styles.button, { [styles.primary]: props.primary }]}
     />
   );
-}
+};
 
-export function ExternalLink(props: Emphasis & { href: string; children: JSX.Element }) {
+export const ExternalLink = (props: Emphasis & { href: string; children: JSX.Element }) => {
   return (
     <a
       href={props.href}
@@ -27,4 +27,4 @@ export function ExternalLink(props: Emphasis & { href: string; children: JSX.Ele
       {props.children}
     </a>
   );
-}
+};

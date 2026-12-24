@@ -3,11 +3,11 @@ import styles from './link-group.module.css';
 
 export type LinkGroupItem = { href: string; label: string };
 
-export function LinkGroup(props: {
+export const LinkGroup = (props: {
   label: string;
   items: readonly LinkGroupItem[];
   currentHref: string;
-}) {
+}) => {
   return (
     <nav aria-label={props.label} class={styles.group}>
       <For each={props.items}>
@@ -23,4 +23,4 @@ export function LinkGroup(props: {
       </For>
     </nav>
   );
-}
+};

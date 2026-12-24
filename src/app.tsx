@@ -6,11 +6,11 @@ import { pageRoutes } from 'virtual:file-routes';
 import styles from './app.module.css';
 import { LinkGroup } from './components/link-group.tsx';
 import { Logo } from './components/logo.tsx';
-import { t, type TitleKey } from './i18n/translate.ts';
+import { t } from './i18n/translate.ts';
 
 declare module '@solidjs/router' {
   interface RouteInfo {
-    title?: TitleKey;
+    title?: string;
   }
 }
 
@@ -21,13 +21,13 @@ const navigation = [
   { href: '/feeds', label: t('feeds.title') },
 ];
 
-function Layout(props: { children?: JSX.Element }) {
+const Layout = (props: { children?: JSX.Element }) => {
   const location = useLocation();
   const matches = useRouteMatches();
   createEffect(
     () => matches().at(-1)?.route.info?.title,
     (title) => {
-      document.title = title ? `${t(title)} - shiome` : 'shiome';
+      document.title = title ? `${title} - shiome` : 'shiome';
     },
   );
   return (
@@ -45,10 +45,8 @@ function Layout(props: { children?: JSX.Element }) {
       <Loading>{props.children}</Loading>
     </>
   );
-}
+};
 
-function App() {
+export const App = () => {
   return <Router>{(props) => <Layout>{props.children}</Layout>}</Router>;
-}
-
-export default App;
+};

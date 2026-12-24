@@ -12,19 +12,36 @@ const concurrentChecks = 4;
 type ImportedFeed = Subscription & { outcome: FeedCheckOutcome | 'waiting' | 'checking' };
 type Phase = 'idle' | 'running' | 'done';
 
-function describeOutcome(outcome: ImportedFeed['outcome']): string {
-  if (outcome === 'waiting') return '';
-  if (outcome === 'checking') return t('outcome.checking');
-  if (outcome.status === 'ok') return t('outcome.ok', outcome.articleCount);
-  if (outcome.status === 'httpError') return t('outcome.httpError', outcome.httpStatus);
-  return t(`outcome.${outcome.status}`);
-}
+const failureLabels: Record<Exclude<FeedCheckOutcome['status'], 'ok' | 'httpError'>, string> = {
+  unreachable: t('outcome.unreachable'),
+  timedOut: t('outcome.timedOut'),
+  tooLarge: t('outcome.tooLarge'),
+  notFeed: t('outcome.notFeed'),
+  invalidUrl: t('outcome.invalidUrl'),
+  checkFailed: t('outcome.checkFailed'),
+};
+
+const describeOutcome = (outcome: ImportedFeed['outcome']): string => {
+  if (outcome === 'waiting') {
+    return '';
+  }
+  if (outcome === 'checking') {
+    return t('outcome.checking');
+  }
+  if (outcome.status === 'ok') {
+    return t('outcome.ok', outcome.articleCount);
+  }
+  if (outcome.status === 'httpError') {
+    return t('outcome.httpError', outcome.httpStatus);
+  }
+  return failureLabels[outcome.status];
+};
 
 const isFinished = (feed: ImportedFeed) => typeof feed.outcome === 'object';
 const isFailed = (feed: ImportedFeed) =>
   typeof feed.outcome === 'object' && feed.outcome.status !== 'ok';
 
-export function OpmlImport() {
+export const OpmlImport = () => {
   const [feeds, setFeeds] = createStore<ImportedFeed[]>([]);
   const [fileError, setFileError] = createSignal<string>();
   const [phase, setPhase] = createSignal<Phase>('idle');
@@ -37,10 +54,18 @@ export function OpmlImport() {
   const shownFeeds = createMemo(() => (onlyFailed() ? feeds.filter(isFailed) : [...feeds]));
 
   const summary = () => {
-    if (feeds.length === 0) return '';
-    if (phase() === 'idle') return t('import.found', feeds.length);
-    if (phase() === 'running') return t('import.checking', feeds.length);
-    if (failedCount() === 0) return t('import.allFetched', feeds.length);
+    if (feeds.length === 0) {
+      return '';
+    }
+    if (phase() === 'idle') {
+      return t('import.found', feeds.length);
+    }
+    if (phase() === 'running') {
+      return t('import.checking', feeds.length);
+    }
+    if (failedCount() === 0) {
+      return t('import.allFetched', feeds.length);
+    }
     return t('import.someFailed', feeds.length - failedCount(), failedCount());
   };
 
@@ -56,10 +81,14 @@ export function OpmlImport() {
     setPhase('idle');
     setFileError(undefined);
     setFeeds(() => []);
-    if (!file) return;
+    if (!file) {
+      return;
+    }
     try {
       const subscriptions = parseSubscriptions(await file.text());
-      if (signal.aborted) return;
+      if (signal.aborted) {
+        return;
+      }
       setFeeds(() => subscriptions.map((feed) => ({ ...feed, outcome: 'waiting' as const })));
       if (subscriptions.length === 0) {
         setFileError(t('import.noFeeds'));
@@ -79,22 +108,30 @@ export function OpmlImport() {
         draft[index].outcome = outcome;
       });
     setFeeds((draft) => {
-      for (const feed of draft) feed.outcome = 'waiting';
+      for (const feed of draft) {
+        feed.outcome = 'waiting';
+      }
     });
     setPhase('running');
 
     const remaining = urls.entries();
     const checkRemaining = async () => {
       for (const [index, url] of remaining) {
-        if (signal.aborted) return;
+        if (signal.aborted) {
+          return;
+        }
         setOutcome(index, 'checking');
         const outcome = await requestFeedCheck(url, signal);
-        if (signal.aborted) return;
+        if (signal.aborted) {
+          return;
+        }
         setOutcome(index, outcome);
       }
     };
     await Promise.all(Array.from({ length: concurrentChecks }, checkRemaining));
-    if (!signal.aborted) setPhase('done');
+    if (!signal.aborted) {
+      setPhase('done');
+    }
   };
 
   return (
@@ -149,4 +186,4 @@ export function OpmlImport() {
       </Show>
     </section>
   );
-}
+};

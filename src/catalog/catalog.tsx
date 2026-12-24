@@ -27,16 +27,16 @@ const fontSizes = ['title', 'heading', 'item', 'body', 'control', 'note'];
 const longTitle =
   '一つの見出しがとても長く、スマートフォンの幅では何行にもわたって折り返される場合に、一覧の並びと時刻の位置がどのように見えるのかを確かめるための記事';
 
-function Section(props: { heading: string; children: JSX.Element }) {
+const Section = (props: { heading: string; children: JSX.Element }) => {
   return (
     <section class={styles.section}>
       <h2 class={styles.heading}>{props.heading}</h2>
       {props.children}
     </section>
   );
-}
+};
 
-function Specimens() {
+const Specimens = () => {
   return (
     <div class={styles.catalog}>
       <Section heading="Logo">
@@ -200,9 +200,9 @@ function Specimens() {
       </Section>
     </div>
   );
-}
+};
 
-export function Catalog() {
+export const Catalog = () => {
   return (
     <main class={styles.themes}>
       <div class={styles.light}>
@@ -213,4 +213,4 @@ export function Catalog() {
       </div>
     </main>
   );
-}
+};

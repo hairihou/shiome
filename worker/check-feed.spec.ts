@@ -5,17 +5,17 @@ const feedUrl = 'https://feed.example/rss';
 const rss = (title: string) =>
   `<rss version="2.0"><channel><title>${title}</title><item><title>a</title></item><item><title>b</title></item></channel></rss>`;
 
-function check(body: unknown) {
+const check = (body: unknown) => {
   return exports.default.fetch('https://example.com/api/feed-checks', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
-}
+};
 
-function siteResponds(respond: () => Promise<Response>) {
+const siteResponds = (respond: () => Promise<Response>) => {
   return vi.spyOn(globalThis, 'fetch').mockImplementation(respond);
-}
+};
 
 afterEach(() => {
   vi.restoreAllMocks();

@@ -4,12 +4,14 @@ import type { FeedCheckResultData } from '../shared/feed-check.ts';
 const timeoutMs = 15_000;
 const maxBytes = 5 * 1024 * 1024;
 
-async function readUpTo(response: Response, maxBytes: number): Promise<Uint8Array | null> {
+const readUpTo = async (response: Response, maxBytes: number): Promise<Uint8Array | null> => {
   const chunks: Uint8Array[] = [];
   let size = 0;
   for await (const chunk of response.body ?? []) {
     size += chunk.byteLength;
-    if (size > maxBytes) return null;
+    if (size > maxBytes) {
+      return null;
+    }
     chunks.push(chunk);
   }
   const bytes = new Uint8Array(size);
@@ -19,9 +21,9 @@ async function readUpTo(response: Response, maxBytes: number): Promise<Uint8Arra
     offset += chunk.byteLength;
   }
   return bytes;
-}
+};
 
-function decode(bytes: Uint8Array, contentType: string | null): string {
+const decode = (bytes: Uint8Array, contentType: string | null): string => {
   const xmlDeclaration = new TextDecoder('latin1').decode(bytes.subarray(0, 200));
   const charset =
     contentType?.match(/charset="?([\w-]+)/i)?.[1] ??
@@ -32,9 +34,9 @@ function decode(bytes: Uint8Array, contentType: string | null): string {
   } catch {
     return new TextDecoder().decode(bytes);
   }
-}
+};
 
-function parse(text: string): FeedCheckResultData {
+const parse = (text: string): FeedCheckResultData => {
   try {
     const { format, feed } = parseFeed(text);
     const title = format === 'atom' ? feed.title?.value : feed.title;
@@ -43,9 +45,9 @@ function parse(text: string): FeedCheckResultData {
   } catch {
     return { status: 'notFeed' };
   }
-}
+};
 
-export async function checkFeed(url: string): Promise<FeedCheckResultData> {
+export const checkFeed = async (url: string): Promise<FeedCheckResultData> => {
   try {
     const response = await fetch(url, {
       headers: {
@@ -60,10 +62,12 @@ export async function checkFeed(url: string): Promise<FeedCheckResultData> {
       return { status: 'httpError', httpStatus: response.status };
     }
     const bytes = await readUpTo(response, maxBytes);
-    if (!bytes) return { status: 'tooLarge' };
+    if (!bytes) {
+      return { status: 'tooLarge' };
+    }
     return parse(decode(bytes, response.headers.get('Content-Type')));
   } catch (error) {
     const timedOut = error instanceof Error && error.name === 'TimeoutError';
     return { status: timedOut ? 'timedOut' : 'unreachable' };
   }
-}
+};

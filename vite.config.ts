@@ -8,6 +8,7 @@ import { defineConfig, lazyPlugins } from 'vite-plus';
 export default defineConfig({
   fmt: { singleQuote: true, sortPackageJson: { sortScripts: true } },
   lint: {
+    plugins: ['typescript', 'unicorn', 'oxc', 'import'],
     jsPlugins: [
       'eslint-plugin-solid',
       'oxlint-plugin-shiome',
@@ -16,13 +17,36 @@ export default defineConfig({
     settings: solidV2.settings,
     rules: {
       ...solidV2.rules,
+      curly: 'error',
+      'func-style': 'error',
+      'import/no-default-export': 'error',
+      'import/no-mutable-exports': 'error',
+      'no-restricted-imports': ['error', { patterns: ['@/*', '~/*'] }],
+      'prefer-arrow-callback': 'error',
+      'typescript/no-non-null-assertion': 'error',
+      'typescript/only-throw-error': 'error',
+      'unicorn/prefer-number-properties': 'error',
       'shiome/constant-naming': 'error',
       'shiome/no-component-style': 'error',
+      'shiome/no-dynamic-message-key': 'error',
+      'shiome/no-primitive-wrapper': 'error',
       'shiome/no-switch': 'error',
       'shiome/valibot-naming': 'error',
       'shiome/valibot-trim': 'error',
       'vite-plus/prefer-vite-plus-imports': 'error',
     },
+    overrides: [
+      {
+        files: [
+          '*.config.ts',
+          '_packages/oxlint-plugin-shiome/src/index.ts',
+          'src/routes/**',
+          'worker/index.ts',
+        ],
+        rules: { 'import/no-default-export': 'off' },
+      },
+      { files: ['**/*.spec.ts'], rules: { 'typescript/no-non-null-assertion': 'off' } },
+    ],
     options: { typeAware: true, typeCheck: true },
   },
   plugins: lazyPlugins(() => [solid(), fileRoutes(), cloudflare()]),
