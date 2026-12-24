@@ -207,7 +207,8 @@ Buttons and links in a group are pills. Fields have a small radius. Regions and 
 
 ## Voice & Content Strategy
 
-- The interface is written in Japanese, in short and plain phrases.
+- The interface is in English and Japanese, in short and plain phrases. It follows the browser's preferred languages and falls back to English.
+- Every phrase is in `@src/i18n/en.ts` and `@src/i18n/ja.ts`, never in a component.
 - Use one word for each object (article, feed, folder) on every screen.
 - Buttons name what they do, such as "Mark as read".
 - The "Read more" link always opens the original site in a new tab.

@@ -1,5 +1,6 @@
 import type { JSX } from '@solidjs/web';
 import { createUniqueId, Show } from 'solid-js';
+import { t } from '../i18n/translate.ts';
 import styles from './article-list.module.css';
 
 export function ArticleList(props: { children: JSX.Element }) {
@@ -25,7 +26,7 @@ export function ArticleRow(props: {
       >
         <span class={styles.title}>
           <Show when={props.unread}>
-            <span class={styles.unreadLabel}>未読</span>
+            <span class={styles.unreadLabel}>{t('articles.unread')}</span>
           </Show>
           <span lang={props.language}>{props.title}</span>
         </span>
@@ -48,7 +49,7 @@ export function EarlierArticles(props: { children: JSX.Element }) {
         <path d="M0 18C70 22 110 7 190 8C270 9 300 23 390 19C470 15 500 3 580 6C630 8 660 14 700 11V0H0Z" />
       </svg>
       <h2 id={headingId} class={styles.boundary}>
-        前回はここまで
+        {t('articles.earlier')}
       </h2>
       <ArticleList>{props.children}</ArticleList>
     </section>

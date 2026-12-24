@@ -1,14 +1,14 @@
+import { richText } from '@solid-primitives/i18n';
 import type { RouteDefinition } from '@solidjs/router';
 import { Page } from '../components/page.tsx';
+import { t } from '../i18n/translate.ts';
 
-export const route = { info: { title: '記事' } } satisfies RouteDefinition;
+export const route = { info: { title: 'articles.title' } } satisfies RouteDefinition;
 
 export default function Articles() {
   return (
-    <Page heading="記事">
-      <p>
-        記事はまだありません。<a href="/feeds">フィードを取り込む</a>
-      </p>
+    <Page heading={t('articles.title')}>
+      <p>{richText(t('articles.empty'), { feeds: (label) => <a href="/feeds">{label}</a> })}</p>
     </Page>
   );
 }

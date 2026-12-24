@@ -1,12 +1,13 @@
 import type { RouteDefinition } from '@solidjs/router';
-import { OpmlImport } from '../import/opml-import.tsx';
 import { Page } from '../components/page.tsx';
+import { t } from '../i18n/translate.ts';
+import { OpmlImport } from '../import/opml-import.tsx';
 
-export const route = { info: { title: 'フィード' } } satisfies RouteDefinition;
+export const route = { info: { title: 'feeds.title' } } satisfies RouteDefinition;
 
 export default function Feeds() {
   return (
-    <Page heading="フィード">
+    <Page heading={t('feeds.title')}>
       <OpmlImport />
     </Page>
   );

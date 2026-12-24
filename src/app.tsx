@@ -6,18 +6,19 @@ import { pageRoutes } from 'virtual:file-routes';
 import styles from './app.module.css';
 import { LinkGroup } from './components/link-group.tsx';
 import { Logo } from './components/logo.tsx';
+import { t, type TitleKey } from './i18n/translate.ts';
 
 declare module '@solidjs/router' {
   interface RouteInfo {
-    title?: string;
+    title?: TitleKey;
   }
 }
 
 const Router = createRouter({ routes: fileRoutes(pageRoutes), links: pendingLinks });
 
 const NAVIGATION = [
-  { href: '/', label: '記事' },
-  { href: '/feeds', label: 'フィード' },
+  { href: '/', label: t('articles.title') },
+  { href: '/feeds', label: t('feeds.title') },
 ];
 
 function Layout(props: { children?: JSX.Element }) {
@@ -26,7 +27,7 @@ function Layout(props: { children?: JSX.Element }) {
   createEffect(
     () => matches().at(-1)?.route.info?.title,
     (title) => {
-      document.title = title ? `${title} - shiome` : 'shiome';
+      document.title = title ? `${t(title)} - shiome` : 'shiome';
     },
   );
   return (
@@ -35,7 +36,11 @@ function Layout(props: { children?: JSX.Element }) {
         <a href="/">
           <Logo />
         </a>
-        <LinkGroup label="メイン" items={NAVIGATION} currentHref={location.pathname} />
+        <LinkGroup
+          label={t('navigation.label')}
+          items={NAVIGATION}
+          currentHref={location.pathname}
+        />
       </header>
       <Loading>{props.children}</Loading>
     </>
