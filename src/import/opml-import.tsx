@@ -11,27 +11,23 @@ const CONCURRENT_CHECKS = 4;
 type ImportedFeed = Subscription & { outcome: FeedCheckOutcome | 'waiting' | 'checking' };
 type Phase = 'idle' | 'running' | 'done';
 
+const failureLabels: Record<Exclude<FeedCheckOutcome['status'], 'ok' | 'httpError'>, string> = {
+  unreachable: 'サイトに接続できません',
+  timedOut: 'サイトの応答がありません',
+  tooLarge: 'フィードが大きすぎます',
+  notFeed: 'フィードとして読み取れません',
+  invalidUrl: 'URLが正しくありません',
+  checkFailed: '確認できませんでした。もう一度確認してください',
+};
+
 function describeOutcome(outcome: ImportedFeed['outcome']): string {
   if (outcome === 'waiting') return '';
   if (outcome === 'checking') return '確認中';
-  switch (outcome.status) {
-    case 'ok':
-      return `記事${outcome.articleCount}件`;
-    case 'httpError':
-      return `サイトがエラーを返しました（${outcome.httpStatus}）`;
-    case 'unreachable':
-      return 'サイトに接続できません';
-    case 'timedOut':
-      return 'サイトの応答がありません';
-    case 'tooLarge':
-      return 'フィードが大きすぎます';
-    case 'notFeed':
-      return 'フィードとして読み取れません';
-    case 'invalidUrl':
-      return 'URLが正しくありません';
-    case 'checkFailed':
-      return '確認できませんでした。もう一度確認してください';
+  if (outcome.status === 'ok') return `記事${outcome.articleCount}件`;
+  if (outcome.status === 'httpError') {
+    return `サイトがエラーを返しました（${outcome.httpStatus}）`;
   }
+  return failureLabels[outcome.status];
 }
 
 const isFinished = (feed: ImportedFeed) => typeof feed.outcome === 'object';
