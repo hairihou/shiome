@@ -1,9 +1,9 @@
 import type { JSX } from '@solidjs/web';
-import { For } from 'solid-js';
+import { For, Show } from 'solid-js';
 import styles from './feed-list.module.css';
 
 export function FeedList(props: { children: JSX.Element }) {
-  return <ul class={styles.list}>{props.children}</ul>;
+  return <ul role="list">{props.children}</ul>;
 }
 
 export function FeedRow(props: {
@@ -18,9 +18,11 @@ export function FeedRow(props: {
       <p class={styles.title}>{props.title}</p>
       <p class={styles.url}>{props.url}</p>
       <div class={styles.details}>
-        <ul class={styles.folders}>
-          <For each={props.folders}>{(folder) => <li>{folder}</li>}</For>
-        </ul>
+        <Show when={props.folders.length > 0}>
+          <ul role="list" class={styles.folders}>
+            <For each={props.folders}>{(folder) => <li>{folder}</li>}</For>
+          </ul>
+        </Show>
         <p class={[styles.status, { [styles.failed]: props.failed }]}>{props.status}</p>
       </div>
     </li>

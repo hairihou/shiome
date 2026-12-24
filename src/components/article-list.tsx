@@ -3,7 +3,7 @@ import { createUniqueId, Show } from 'solid-js';
 import styles from './article-list.module.css';
 
 export function ArticleList(props: { children: JSX.Element }) {
-  return <ul class={styles.list}>{props.children}</ul>;
+  return <ul role="list">{props.children}</ul>;
 }
 
 export function ArticleRow(props: {

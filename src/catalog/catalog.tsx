@@ -45,7 +45,7 @@ function Specimens() {
         </div>
       </Section>
       <Section heading="Color">
-        <ul class={styles.swatches}>
+        <ul role="list" class={styles.swatches}>
           <For each={COLORS}>
             {(name) => (
               <li>

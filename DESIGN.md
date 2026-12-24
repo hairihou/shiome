@@ -231,6 +231,7 @@ Components are in `src/components/` and their CSS variables are in `@src/styles/
 - Do change a token here and in `tokens.css` together.
 - Do add a component only when a screen needs it, and add it to the catalog.
 - Do meet WCAG 2.2 AA in both color schemes.
+- Do put `role="list"` on a list without markers. The reset removes the markers, and Safari otherwise stops announcing it as a list.
 - Do pass the article's language, so titles and excerpts are read out correctly.
 - Don't show a state by color alone.
 - Don't use more than one primary button in a view.

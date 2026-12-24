@@ -144,21 +144,23 @@ export function OpmlImport() {
           </div>
         </Show>
       </div>
-      <div class={styles.feeds}>
-        <FeedList>
-          <For each={shownFeeds()}>
-            {(feed) => (
-              <FeedRow
-                title={feed.title}
-                url={feed.url}
-                folders={feed.folders}
-                status={describeOutcome(feed.outcome)}
-                failed={isFailed(feed)}
-              />
-            )}
-          </For>
-        </FeedList>
-      </div>
+      <Show when={feeds.length > 0}>
+        <div class={styles.feeds}>
+          <FeedList>
+            <For each={shownFeeds()}>
+              {(feed) => (
+                <FeedRow
+                  title={feed.title}
+                  url={feed.url}
+                  folders={feed.folders}
+                  status={describeOutcome(feed.outcome)}
+                  failed={isFailed(feed)}
+                />
+              )}
+            </For>
+          </FeedList>
+        </div>
+      </Show>
     </section>
   );
 }

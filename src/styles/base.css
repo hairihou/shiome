@@ -1,30 +1,27 @@
+@layer reset, base;
+
+@import './reset.css';
 @import './tokens.css';
 
-body {
-  margin: 0;
-  background: var(--color-background);
-  color: var(--color-text);
-  font-family: var(--font-family);
-  line-height: var(--line-height-body);
-  overflow-wrap: anywhere;
-}
-
-h1,
-h2,
-h3,
-p {
-  margin: 0;
-}
-
-a {
-  color: var(--color-primary);
-
-  &[data-pending] {
-    cursor: progress;
+@layer base {
+  body {
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    line-height: var(--line-height-body);
+    overflow-wrap: anywhere;
   }
-}
 
-:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  a {
+    color: var(--color-primary);
+
+    &[data-pending] {
+      cursor: progress;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
 }
