@@ -1,5 +1,5 @@
 import type { RouteDefinition } from '@solidjs/router';
-import { Page } from '../ui/page.tsx';
+import { Page } from '../components/page.tsx';
 
 export const route = { info: { title: 'ページがありません' } } satisfies RouteDefinition;
 

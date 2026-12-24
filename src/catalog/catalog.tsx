@@ -1,12 +1,12 @@
 import type { JSX } from '@solidjs/web';
 import { For } from 'solid-js';
-import { ArticleList, ArticleRow, EarlierArticles } from '../ui/article-list.tsx';
-import { ArticlePreview } from '../ui/article-preview.tsx';
-import { Button, ExternalLink } from '../ui/button.tsx';
-import { FeedList, FeedRow } from '../ui/feed-list.tsx';
-import { Field } from '../ui/field.tsx';
-import { LinkGroup } from '../ui/link-group.tsx';
-import { Logo } from '../ui/logo.tsx';
+import { ArticleList, ArticleRow, EarlierArticles } from '../components/article-list.tsx';
+import { ArticlePreview } from '../components/article-preview.tsx';
+import { Button, ExternalLink } from '../components/button.tsx';
+import { FeedList, FeedRow } from '../components/feed-list.tsx';
+import { Field } from '../components/field.tsx';
+import { LinkGroup } from '../components/link-group.tsx';
+import { Logo } from '../components/logo.tsx';
 import styles from './catalog.module.css';
 
 const COLORS = [

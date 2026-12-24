@@ -177,7 +177,7 @@ Every color is an OKLCH value built from a hue, a chroma, and a target contrast:
 | control-border    | 3:1           | 3:1          |
 | logo-accent       | 3:1           | 5:1          |
 
-The surfaces are `background`, `selected`, and `seen-background`, and their lightness is fixed. The logo appears only on `background`. `on-primary` equals `background`. `src/ui/tokens.spec.ts` checks the targets, the sRGB gamut, and that this file matches `tokens.css`.
+The surfaces are `background`, `selected`, and `seen-background`, and their lightness is fixed. The logo appears only on `background`. `on-primary` equals `background`. `src/styles/tokens.spec.ts` checks the targets, the sRGB gamut, and that this file matches `tokens.css`.
 
 Two facts about an article are shown separately:
 
@@ -215,16 +215,16 @@ Buttons and links in a group are pills. Fields have a small radius. Regions and 
 
 ## Components
 
-Components are in `src/ui/` and their CSS variables are in `@src/ui/tokens.css`. Run `pnpm dev` and open `/catalog` to see them in both color schemes.
+Components are in `src/components/` and their CSS variables are in `@src/styles/tokens.css`. Run `pnpm dev` and open `/catalog` to see them in both color schemes.
 
-- **Logo:** `@src/ui/logo.tsx`, the mark and the wordmark as one SVG. `public/favicon.svg` uses the paths of the mark
-- **Button, ExternalLink:** `@src/ui/button.tsx`
-- **Page:** `@src/ui/page.tsx`, the main region and its heading
-- **LinkGroup:** `@src/ui/link-group.tsx`, for navigation and for filters held in the URL
-- **Field:** `@src/ui/field.tsx`, with space reserved for its error
-- **ArticleList, ArticleRow, EarlierArticles:** `@src/ui/article-list.tsx`
-- **ArticlePreview:** `@src/ui/article-preview.tsx`
-- **FeedList, FeedRow:** `@src/ui/feed-list.tsx`
+- **Logo:** `@src/components/logo.tsx`, the mark and the wordmark as one SVG. `public/favicon.svg` uses the paths of the mark
+- **Button, ExternalLink:** `@src/components/button.tsx`
+- **Page:** `@src/components/page.tsx`, the main region and its heading
+- **LinkGroup:** `@src/components/link-group.tsx`, for navigation and for filters held in the URL
+- **Field:** `@src/components/field.tsx`, with space reserved for its error
+- **ArticleList, ArticleRow, EarlierArticles:** `@src/components/article-list.tsx`
+- **ArticlePreview:** `@src/components/article-preview.tsx`
+- **FeedList, FeedRow:** `@src/components/feed-list.tsx`
 
 ## Do's and Don'ts
 

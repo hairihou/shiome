@@ -1,6 +1,6 @@
 import type { RouteDefinition } from '@solidjs/router';
 import { OpmlImport } from '../import/opml-import.tsx';
-import { Page } from '../ui/page.tsx';
+import { Page } from '../components/page.tsx';
 
 export const route = { info: { title: 'フィード' } } satisfies RouteDefinition;
 

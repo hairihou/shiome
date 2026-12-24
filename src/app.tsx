@@ -4,8 +4,8 @@ import type { JSX } from '@solidjs/web';
 import { createEffect, Loading } from 'solid-js';
 import { pageRoutes } from 'virtual:file-routes';
 import styles from './app.module.css';
-import { LinkGroup } from './ui/link-group.tsx';
-import { Logo } from './ui/logo.tsx';
+import { LinkGroup } from './components/link-group.tsx';
+import { Logo } from './components/logo.tsx';
 
 declare module '@solidjs/router' {
   interface RouteInfo {

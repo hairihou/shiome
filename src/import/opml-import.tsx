@@ -1,7 +1,7 @@
 import { createMemo, createSignal, createStore, For, onCleanup, Show } from 'solid-js';
-import { Button } from '../ui/button.tsx';
-import { FeedList, FeedRow } from '../ui/feed-list.tsx';
-import { Field } from '../ui/field.tsx';
+import { Button } from '../components/button.tsx';
+import { FeedList, FeedRow } from '../components/feed-list.tsx';
+import { Field } from '../components/field.tsx';
 import styles from './opml-import.module.css';
 import { type FeedCheckOutcome, requestFeedCheck } from './request-feed-check.ts';
 import { parseSubscriptions, type Subscription } from './subscriptions.ts';
