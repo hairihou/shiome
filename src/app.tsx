@@ -33,7 +33,7 @@ const Layout = (props: { children?: JSX.Element }) => {
   return (
     <>
       <header class={styles.header}>
-        <a href="/">
+        <a href="/" class={styles.home}>
           <Logo />
         </a>
         <LinkGroup
