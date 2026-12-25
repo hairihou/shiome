@@ -2,7 +2,7 @@ import { ParseError } from 'feedsmith';
 import { describe, expect, it } from 'vite-plus/test';
 import { parseSubscriptions } from './subscriptions.ts';
 
-const opml = (body: string) => `<opml version="1.0"><head/><body>${body}</body></opml>`;
+const opml = (body: string): string => `<opml version="1.0"><head/><body>${body}</body></opml>`;
 
 describe('parseSubscriptions', () => {
   it('reads feeds inside and outside folders', () => {

@@ -18,7 +18,7 @@ export const valibotNaming = defineRule({
   },
   create(context) {
     return {
-      VariableDeclarator(node) {
+      VariableDeclarator(node): void {
         if (node.id.type !== 'Identifier' || node.init?.type !== 'CallExpression') {
           return;
         }
@@ -30,7 +30,7 @@ export const valibotNaming = defineRule({
           context.report({ node: node.id, messageId: 'schema', data: { name: node.id.name } });
         }
       },
-      TSTypeAliasDeclaration(node) {
+      TSTypeAliasDeclaration(node): void {
         if (node.typeAnnotation.type !== 'TSTypeReference') {
           return;
         }

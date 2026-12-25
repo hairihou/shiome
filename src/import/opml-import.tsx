@@ -1,3 +1,4 @@
+import type { JSX } from '@solidjs/web';
 import { createMemo, createSignal, createStore, For, onCleanup, Show } from 'solid-js';
 import { Button } from '../components/button.tsx';
 import { FeedList, FeedRow } from '../components/feed-list.tsx';
@@ -37,11 +38,11 @@ const describeOutcome = (outcome: ImportedFeed['outcome']): string => {
   return failureLabels[outcome.status];
 };
 
-const isFinished = (feed: ImportedFeed) => typeof feed.outcome === 'object';
-const isFailed = (feed: ImportedFeed) =>
+const isFinished = (feed: ImportedFeed): boolean => typeof feed.outcome === 'object';
+const isFailed = (feed: ImportedFeed): boolean =>
   typeof feed.outcome === 'object' && feed.outcome.status !== 'ok';
 
-export const OpmlImport = () => {
+export const OpmlImport = (): JSX.Element => {
   const [feeds, setFeeds] = createStore<ImportedFeed[]>([]);
   const [fileError, setFileError] = createSignal<string>();
   const [phase, setPhase] = createSignal<Phase>('idle');
@@ -53,7 +54,7 @@ export const OpmlImport = () => {
   const failedCount = createMemo(() => feeds.filter(isFailed).length);
   const shownFeeds = createMemo(() => (onlyFailed() ? feeds.filter(isFailed) : [...feeds]));
 
-  const summary = () => {
+  const summary = (): string => {
     if (feeds.length === 0) {
       return '';
     }
@@ -69,14 +70,14 @@ export const OpmlImport = () => {
     return t('import.someFailed', feeds.length - failedCount(), failedCount());
   };
 
-  const startNewRun = () => {
+  const startNewRun = (): AbortSignal => {
     run.abort();
     run = new AbortController();
     setOnlyFailed(false);
     return run.signal;
   };
 
-  const openFile = async (file: File | undefined) => {
+  const openFile = async (file: File | undefined): Promise<void> => {
     const signal = startNewRun();
     setPhase('idle');
     setFileError(undefined);
@@ -100,13 +101,14 @@ export const OpmlImport = () => {
     }
   };
 
-  const checkAll = async () => {
+  const checkAll = async (): Promise<void> => {
     const signal = startNewRun();
     const urls = feeds.map((feed) => feed.url);
-    const setOutcome = (index: number, outcome: ImportedFeed['outcome']) =>
+    const setOutcome = (index: number, outcome: ImportedFeed['outcome']): void => {
       setFeeds((draft) => {
         draft[index].outcome = outcome;
       });
+    };
     setFeeds((draft) => {
       for (const feed of draft) {
         feed.outcome = 'waiting';
@@ -115,7 +117,7 @@ export const OpmlImport = () => {
     setPhase('running');
 
     const remaining = urls.entries();
-    const checkRemaining = async () => {
+    const checkRemaining = async (): Promise<void> => {
       for (const [index, url] of remaining) {
         if (signal.aborted) {
           return;

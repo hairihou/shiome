@@ -7,7 +7,7 @@ export const Field = (
   props: { label: string; error: string | undefined } & Unstyled<
     Omit<JSX.InputHTMLAttributes<HTMLInputElement>, 'aria-describedby' | 'aria-invalid' | 'id'>
   >,
-) => {
+): JSX.Element => {
   const inputId = createUniqueId();
   const errorId = createUniqueId();
   const attributes = omit(props, 'label', 'error', 'class', 'style');

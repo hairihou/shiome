@@ -24,7 +24,7 @@ export const valibotTrim = defineRule({
     };
 
     return {
-      ImportDeclaration(node) {
+      ImportDeclaration(node): void {
         if (node.source.value !== 'valibot') {
           return;
         }
@@ -37,7 +37,7 @@ export const valibotTrim = defineRule({
           }
         }
       },
-      CallExpression(node) {
+      CallExpression(node): void {
         if (calledFunction(node) !== 'string') {
           return;
         }

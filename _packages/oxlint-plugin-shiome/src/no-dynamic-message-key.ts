@@ -9,7 +9,7 @@ export const noDynamicMessageKey = defineRule({
   },
   create(context) {
     return {
-      CallExpression(node) {
+      CallExpression(node): void {
         if (node.callee.type !== 'Identifier' || node.callee.name !== 't') {
           return;
         }

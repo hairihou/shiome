@@ -24,6 +24,7 @@ export default defineConfig({
       'jsx-a11y/control-has-associated-label': ['error', { depth: 3 }],
       'jsx-a11y/no-redundant-roles': ['error', { ul: ['list'] }],
       'prefer-arrow-callback': 'error',
+      'typescript/explicit-function-return-type': 'error',
       'typescript/no-non-null-assertion': 'error',
       'typescript/only-throw-error': 'error',
       'unicorn/prefer-number-properties': 'error',

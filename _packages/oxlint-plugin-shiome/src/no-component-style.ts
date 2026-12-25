@@ -12,7 +12,7 @@ export const noComponentStyle = defineRule({
   },
   create(context) {
     return {
-      JSXAttribute(node) {
+      JSXAttribute(node): void {
         if (node.name.type !== 'JSXIdentifier' || !styleAttributes.has(node.name.name)) {
           return;
         }

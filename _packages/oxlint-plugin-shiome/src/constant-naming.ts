@@ -14,7 +14,7 @@ export const constantNaming = defineRule({
   },
   create(context) {
     return {
-      VariableDeclarator(node) {
+      VariableDeclarator(node): void {
         if (node.id.type !== 'Identifier' || node.parent.type !== 'VariableDeclaration') {
           return;
         }
@@ -45,7 +45,7 @@ export const constantNaming = defineRule({
           context.report({ node: node.id, messageId: 'detachedType', data: { name } });
         }
       },
-      TSTypeAliasDeclaration(node) {
+      TSTypeAliasDeclaration(node): void {
         const source = context.sourceCode.getText(node.typeAnnotation);
         const name = /^\(typeof (\w+)\)\[keyof typeof \1\]$/.exec(source)?.[1];
         if (name && name !== node.id.name) {
@@ -67,7 +67,7 @@ type Statement = {
   loc: { start: { line: number } };
 };
 
-const buildsNamedValue = (value: { type: string } | null) =>
+const buildsNamedValue = (value: { type: string } | null): boolean =>
   ['ArrowFunctionExpression', 'CallExpression', 'ClassExpression', 'FunctionExpression'].includes(
     value?.type ?? '',
   );

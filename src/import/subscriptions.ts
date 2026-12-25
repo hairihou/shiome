@@ -7,7 +7,7 @@ type Outline = { text?: string; title?: string; xmlUrl?: string; outlines?: Outl
 export const parseSubscriptions = (opml: string): Subscription[] => {
   const subscriptions = new Map<string, Subscription>();
 
-  const collect = (outlines: Outline[], folder: string | undefined) => {
+  const collect = (outlines: Outline[], folder: string | undefined): void => {
     for (const outline of outlines) {
       const name = outline.title || outline.text;
       if (outline.xmlUrl) {

@@ -21,7 +21,7 @@ const navigation = [
   { href: '/feeds', label: t('feeds.title') },
 ];
 
-const Layout = (props: { children?: JSX.Element }) => {
+const Layout = (props: { children?: JSX.Element }): JSX.Element => {
   const location = useLocation();
   const matches = useRouteMatches();
   createEffect(
@@ -47,6 +47,6 @@ const Layout = (props: { children?: JSX.Element }) => {
   );
 };
 
-export const App = () => {
+export const App = (): JSX.Element => {
   return <Router>{(props) => <Layout>{props.children}</Layout>}</Router>;
 };

@@ -1,5 +1,5 @@
-const feeds = (count: number) => (count === 1 ? '1 feed' : `${count} feeds`);
-const articles = (count: number) => (count === 1 ? '1 article' : `${count} articles`);
+const feeds = (count: number): string => (count === 1 ? '1 feed' : `${count} feeds`);
+const articles = (count: number): string => (count === 1 ? '1 article' : `${count} articles`);
 
 export const en = {
   'navigation.label': 'Main',
@@ -20,14 +20,14 @@ export const en = {
   'import.check': 'Check the feeds',
   'import.showAll': 'Show all',
   'import.showFailed': 'Show only failed feeds',
-  'import.found': (count: number) => `${feeds(count)} found`,
-  'import.checking': (count: number) => `Checking ${feeds(count)}`,
-  'import.allFetched': (count: number) => `Fetched all ${feeds(count)}`,
-  'import.someFailed': (fetched: number, failed: number) =>
+  'import.found': (count: number): string => `${feeds(count)} found`,
+  'import.checking': (count: number): string => `Checking ${feeds(count)}`,
+  'import.allFetched': (count: number): string => `Fetched all ${feeds(count)}`,
+  'import.someFailed': (fetched: number, failed: number): string =>
     `Fetched ${feeds(fetched)}. ${feeds(failed)} could not be fetched`,
   'outcome.checking': 'Checking',
   'outcome.ok': articles,
-  'outcome.httpError': (status: number) => `The site returned an error (${status})`,
+  'outcome.httpError': (status: number): string => `The site returned an error (${status})`,
   'outcome.unreachable': 'Cannot connect to the site',
   'outcome.timedOut': 'The site did not respond',
   'outcome.tooLarge': 'The feed is too large',

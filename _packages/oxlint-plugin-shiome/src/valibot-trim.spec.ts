@@ -5,7 +5,7 @@ import { valibotTrim } from './valibot-trim.ts';
 RuleTester.describe = describe;
 RuleTester.it = it;
 
-const namespace = (schema: string) => `import * as v from 'valibot'; ${schema};`;
+const namespace = (schema: string): string => `import * as v from 'valibot'; ${schema};`;
 const errors = [{ messageId: 'missingTrim' }];
 
 new RuleTester().run('valibot-trim', valibotTrim, {

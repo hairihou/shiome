@@ -1,11 +1,11 @@
 import { exports } from 'cloudflare:workers';
-import { afterEach, describe, expect, test, vi } from 'vite-plus/test';
+import { afterEach, describe, expect, type MockInstance, test, vi } from 'vite-plus/test';
 
 const feedUrl = 'https://feed.example/rss';
-const rss = (title: string) =>
+const rss = (title: string): string =>
   `<rss version="2.0"><channel><title>${title}</title><item><title>a</title></item><item><title>b</title></item></channel></rss>`;
 
-const check = (body: unknown) => {
+const check = (body: unknown): Promise<Response> => {
   return exports.default.fetch('https://example.com/api/feed-checks', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -13,7 +13,7 @@ const check = (body: unknown) => {
   });
 };
 
-const siteResponds = (respond: () => Promise<Response>) => {
+const siteResponds = (respond: () => Promise<Response>): MockInstance<typeof fetch> => {
   return vi.spyOn(globalThis, 'fetch').mockImplementation(respond);
 };
 
@@ -69,23 +69,27 @@ describe('POST /api/feed-checks', () => {
   test.each([
     [
       'an HTTP error',
-      async () => new Response('', { status: 404 }),
+      async (): Promise<Response> => new Response('', { status: 404 }),
       { status: 'httpError', httpStatus: 404 },
     ],
-    ['a page that is not a feed', async () => new Response('<html></html>'), { status: 'notFeed' }],
+    [
+      'a page that is not a feed',
+      async (): Promise<Response> => new Response('<html></html>'),
+      { status: 'notFeed' },
+    ],
     [
       'a body over 5 MiB',
-      async () => new Response(new Uint8Array(5 * 1024 * 1024 + 1)),
+      async (): Promise<Response> => new Response(new Uint8Array(5 * 1024 * 1024 + 1)),
       { status: 'tooLarge' },
     ],
     [
       'a failed connection',
-      async () => Promise.reject(new TypeError('failed')),
+      async (): Promise<Response> => Promise.reject(new TypeError('failed')),
       { status: 'unreachable' },
     ],
     [
       'a timeout',
-      async () => Promise.reject(new DOMException('', 'TimeoutError')),
+      async (): Promise<Response> => Promise.reject(new DOMException('', 'TimeoutError')),
       { status: 'timedOut' },
     ],
   ])('reports %s', async (_, respond, expected) => {

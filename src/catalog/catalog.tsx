@@ -32,7 +32,7 @@ const typeSamples = [
 const longTitle =
   '一つの見出しがとても長く、スマートフォンの幅では何行にもわたって折り返される場合に、一覧の並びと時刻の位置がどのように見えるのかを確かめるための記事';
 
-const Section = (props: { heading: string; children: JSX.Element }) => {
+const Section = (props: { heading: string; children: JSX.Element }): JSX.Element => {
   return (
     <section class={styles.section}>
       <h2 class={styles.heading}>{props.heading}</h2>
@@ -41,7 +41,7 @@ const Section = (props: { heading: string; children: JSX.Element }) => {
   );
 };
 
-const Specimens = () => {
+const Specimens = (): JSX.Element => {
   return (
     <div class={styles.catalog}>
       <Section heading="Logo">
@@ -215,7 +215,7 @@ const Specimens = () => {
   );
 };
 
-export const Catalog = () => {
+export const Catalog = (): JSX.Element => {
   return (
     <main class={styles.themes}>
       <div class={styles.light}>

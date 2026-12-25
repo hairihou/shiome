@@ -35,7 +35,7 @@ const documentedPalette = (scheme: Scheme): Palette => {
   );
 };
 
-const colorOf = (palette: Palette, name: string) => {
+const colorOf = (palette: Palette, name: string): string => {
   const color = palette.get(name);
   if (color === undefined) {
     throw new Error(`Missing color token: ${name}`);
@@ -43,12 +43,12 @@ const colorOf = (palette: Palette, name: string) => {
   return color;
 };
 
-const logoColors = (scheme: Scheme) => {
+const logoColors = (scheme: Scheme): string[] => {
   const [light, dark] = logo.split('@media (prefers-color-scheme: dark)');
   return [...{ light, dark }[scheme].matchAll(/oklch\([^)]+\)/g)].map(([color]) => color);
 };
 
-const linearRgb = (color: string) => {
+const linearRgb = (color: string): number[] => {
   const [lightness, chroma, hue] = [...color.matchAll(/[\d.]+/g)].map(([value]) =>
     Number.parseFloat(value),
   );
@@ -64,17 +64,19 @@ const linearRgb = (color: string) => {
   ];
 };
 
-const luminance = (color: string) => {
+const luminance = (color: string): number => {
   const [red, green, blue] = linearRgb(color);
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 };
 
-const contrast = (first: string, second: string) => {
+const contrast = (first: string, second: string): number => {
   const [darker, lighter] = [luminance(first), luminance(second)].sort((a, b) => a - b);
   return (lighter + 0.05) / (darker + 0.05);
 };
 
-const cssTheme = (selector: string) => {
+const cssTheme = (
+  selector: string,
+): Record<'fontFamily' | 'bodyLineHeight', string | undefined> => {
   const block = tokens.split(`${selector} {`)[1]?.split('}')[0] ?? '';
   return {
     fontFamily: block.match(/--font-family: (.+);/)?.[1],
@@ -89,8 +91,12 @@ const documentedStyles = [
 ].map(([, name, fontFamily, lineHeight]) => ({ name, fontFamily, lineHeight }));
 
 describe.each([
-  { selector: '[lang]', body: 'body', isInTheme: (name: string) => !name.endsWith('-ja') },
-  { selector: ':lang(ja)', body: 'body-ja', isInTheme: (name: string) => name.endsWith('-ja') },
+  { selector: '[lang]', body: 'body', isInTheme: (name: string): boolean => !name.endsWith('-ja') },
+  {
+    selector: ':lang(ja)',
+    body: 'body-ja',
+    isInTheme: (name: string): boolean => name.endsWith('-ja'),
+  },
 ])('$selector typography', ({ selector, body, isInTheme }) => {
   const theme = cssTheme(selector);
   const styles = documentedStyles.filter(({ name }) => isInTheme(name));

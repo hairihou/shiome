@@ -12,7 +12,7 @@ export const ArticlePreview = (props: {
   excerpt: string;
   originalUrl: string;
   actions: JSX.Element;
-}) => {
+}): JSX.Element => {
   return (
     <article class={styles.preview}>
       <h1 class={styles.title} lang={props.language}>

@@ -10,7 +10,7 @@ export const noPrimitiveWrapper = defineRule({
   },
   create(context) {
     return {
-      Identifier(node) {
+      Identifier(node): void {
         if (!['Boolean', 'Number', 'String'].includes(node.name)) {
           return;
         }

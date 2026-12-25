@@ -7,7 +7,7 @@ export const noSwitch = defineRule({
   },
   create(context) {
     return {
-      SwitchStatement(node) {
+      SwitchStatement(node): void {
         context.report({ node, messageId: 'switchStatement' });
       },
     };
