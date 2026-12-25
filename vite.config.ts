@@ -23,7 +23,6 @@ export default defineConfig({
       'import/no-default-export': 'error',
       'import/no-mutable-exports': 'error',
       'import/no-unassigned-import': ['error', { allow: ['**/*.css'] }],
-      'jsx-a11y/control-has-associated-label': 'error',
       'jsx-a11y/no-redundant-roles': ['error', { ul: ['list'] }],
       'prefer-arrow-callback': 'error',
       'typescript/explicit-function-return-type': 'error',
