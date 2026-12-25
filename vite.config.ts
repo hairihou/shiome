@@ -24,7 +24,6 @@ export default defineConfig({
       'import/no-mutable-exports': 'error',
       'jsx-a11y/control-has-associated-label': ['error', { depth: 3 }],
       'jsx-a11y/no-redundant-roles': ['error', { ul: ['list'] }],
-      'no-restricted-imports': ['error', { patterns: ['@/*', '~/*'] }],
       'prefer-arrow-callback': 'error',
       'typescript/no-non-null-assertion': 'error',
       'typescript/only-throw-error': 'error',
