@@ -28,11 +28,11 @@ export const ArticleRow = (props: {
         class={[styles.row, { [styles.unread]: props.unread }]}
         aria-current={props.current ? 'true' : undefined}
       >
-        <span class={styles.title}>
-          <Show when={props.unread}>
-            <span class={styles.unreadLabel}>{t('articles.unread')}</span>
-          </Show>
-          <span lang={props.language}>{props.title}</span>
+        <Show when={props.unread}>
+          <span class={styles.unreadLabel}>{t('articles.unread')}</span>
+        </Show>
+        <span class={styles.title} lang={props.language}>
+          {props.title}
         </span>
         <span class={styles.source}>
           <span lang={props.language}>{props.feedTitle}</span>
