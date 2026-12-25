@@ -12,7 +12,6 @@ export default defineConfig({
     },
     observability: {
       enabled: true,
-      logs: { enabled: true },
       traces: { enabled: true, headSamplingRate: 0.05 },
       issues: { enabled: true },
     },
