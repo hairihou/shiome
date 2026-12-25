@@ -260,7 +260,7 @@ Buttons and links in a group are pills. Fields have a small radius. Regions and 
 
 ## Components
 
-Components are in `src/components/` and their CSS variables are in `@src/styles/tokens.css`. Run `pnpm dev` and open `/catalog` to see them in both color schemes.
+Components are in `src/components/` and their CSS variables are in `@src/styles/tokens.css`. Run `vp dev` and open `/catalog` to see them in both color schemes.
 
 - **Logo:** `@src/components/logo.tsx`, which shows `src/assets/logo.svg`, the mark and the wordmark in one file that the README also uses. The file holds its own light and dark colors. `public/favicon.svg` uses the paths of the mark
 - **Button, ExternalLink:** `@src/components/button.tsx`

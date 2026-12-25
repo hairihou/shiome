@@ -4,12 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "cf build",
     "check": "cf workers types && vp check",
     "deploy": "cf deploy",
-    "dev": "cf dev",
-    "format": "vp fmt",
-    "test": "vp test",
     "typecheck": "cf workers types && vp check --no-fmt --no-lint"
   },
   "dependencies": {
