@@ -197,9 +197,6 @@ importers:
 
   .:
     dependencies:
-      '@formisch/solid':
-        specifier: ^1.3.0
-        version: 1.3.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)(typescript@7.1.2)(valibot@1.6.0(typescript@7.1.2))
       '@solid-primitives/i18n':
         specifier: ^3.0.1
         version: 3.0.1(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
@@ -524,19 +521,6 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
-
-  '@formisch/solid@1.3.0':
-    resolution: {integrity: sha512-+Mc3+FsEX88RiTvoQxLAtWzGXMmbAHcYLq36nwbCNlSSCRbpeswTukNgkAlW88oxGLn1MQX9D5LZ2GF4d9bbhQ==}
-    peerDependencies:
-      '@solidjs/web': '>=2.0.0-0 <3'
-      solid-js: '>=1.6 <2 || >=2.0.0-0 <3'
-      typescript: '>=5 <8'
-      valibot: '>=1.4.1 <2'
-    peerDependenciesMeta:
-      '@solidjs/web':
-        optional: true
-      typescript:
-        optional: true
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2599,14 +2583,6 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
-
-  '@formisch/solid@1.3.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)(typescript@7.1.2)(valibot@1.6.0(typescript@7.1.2))':
-    dependencies:
-      solid-js: 2.0.6
-      valibot: 1.6.0(typescript@7.1.2)
-    optionalDependencies:
-      '@solidjs/web': 2.0.6(solid-js@2.0.6)
-      typescript: 7.1.2
 
   '@img/colour@1.1.0': {}
 
