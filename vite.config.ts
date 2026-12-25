@@ -46,7 +46,6 @@ export default defineConfig({
         ],
         rules: { 'import/no-default-export': 'off' },
       },
-      { files: ['**/*.spec.ts'], rules: { 'typescript/no-non-null-assertion': 'off' } },
     ],
     options: { denyWarnings: true, typeAware: true, typeCheck: true },
   },

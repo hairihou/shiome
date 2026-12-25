@@ -35,13 +35,23 @@ const documentedPalette = (scheme: Scheme): Palette => {
   );
 };
 
+const colorOf = (palette: Palette, name: string) => {
+  const color = palette.get(name);
+  if (color === undefined) {
+    throw new Error(`Missing color token: ${name}`);
+  }
+  return color;
+};
+
 const logoColors = (scheme: Scheme) => {
   const [light, dark] = logo.split('@media (prefers-color-scheme: dark)');
   return [...{ light, dark }[scheme].matchAll(/oklch\([^)]+\)/g)].map(([color]) => color);
 };
 
 const linearRgb = (color: string) => {
-  const [lightness, chroma, hue] = color.match(/[\d.]+/g)!.map(Number.parseFloat);
+  const [lightness, chroma, hue] = [...color.matchAll(/[\d.]+/g)].map(([value]) =>
+    Number.parseFloat(value),
+  );
   const a = chroma * Math.cos((hue * Math.PI) / 180);
   const b = chroma * Math.sin((hue * Math.PI) / 180);
   const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
@@ -121,18 +131,20 @@ describe.each<Scheme>(['light', 'dark'])('%s colors', (scheme) => {
       surfaces.map((surface) => ({ name, surface, minimum: minimum[scheme] })),
     ),
   )('$name on $surface is at least $minimum:1', ({ name, surface, minimum }) => {
-    expect(contrast(palette.get(name)!, palette.get(surface)!)).toBeGreaterThanOrEqual(minimum);
+    expect(contrast(colorOf(palette, name), colorOf(palette, surface))).toBeGreaterThanOrEqual(
+      minimum,
+    );
   });
 
   it('logo-accent on background reaches its target', () => {
     expect(
-      contrast(palette.get('logo-accent')!, palette.get('background')!),
+      contrast(colorOf(palette, 'logo-accent'), colorOf(palette, 'background')),
     ).toBeGreaterThanOrEqual({ light: 3, dark: 5 }[scheme]);
   });
 
   it('on-primary on primary is at least 4.5:1', () => {
-    expect(contrast(palette.get('on-primary')!, palette.get('primary')!)).toBeGreaterThanOrEqual(
-      4.5,
-    );
+    expect(
+      contrast(colorOf(palette, 'on-primary'), colorOf(palette, 'primary')),
+    ).toBeGreaterThanOrEqual(4.5);
   });
 });
