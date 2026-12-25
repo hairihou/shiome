@@ -24,6 +24,11 @@ const colors = [
 
 const fontSizes = ['title', 'heading', 'item', 'body', 'control', 'note'];
 
+const typeSamples = [
+  { language: 'en', text: 'Reading the tide line' },
+  { language: 'ja', text: '2026年の潮目をRSSで読む' },
+];
+
 const longTitle =
   '一つの見出しがとても長く、スマートフォンの幅では何行にもわたって折り返される場合に、一覧の並びと時刻の位置がどのように見えるのかを確かめるための記事';
 
@@ -57,11 +62,19 @@ const Specimens = () => {
         </ul>
       </Section>
       <Section heading="Type">
-        <div>
-          <For each={fontSizes}>
-            {(name) => <p style={{ 'font-size': `var(--font-size-${name})` }}>潮目を読む {name}</p>}
-          </For>
-        </div>
+        <For each={typeSamples}>
+          {(sample) => (
+            <div lang={sample.language}>
+              <For each={fontSizes}>
+                {(name) => (
+                  <p style={{ 'font-size': `var(--font-size-${name})` }}>
+                    {sample.text} {name}
+                  </p>
+                )}
+              </For>
+            </div>
+          )}
+        </For>
       </Section>
       <Section heading="Button">
         <div class={styles.row}>

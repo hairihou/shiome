@@ -58,6 +58,39 @@ const contrast = (first: string, second: string) => {
   return (lighter + 0.05) / (darker + 0.05);
 };
 
+const cssTheme = (selector: string) => {
+  const block = tokens.split(`${selector} {`)[1]?.split('}')[0] ?? '';
+  return {
+    fontFamily: block.match(/--font-family: (.+);/)?.[1],
+    bodyLineHeight: block.match(/--line-height-body: (.+);/)?.[1],
+  };
+};
+
+const documentedStyles = [
+  ...design.matchAll(
+    /^ {2}([\w-]+):\n {4}fontFamily: "(.+)"\n(?: {4}font.+\n)+ {4}lineHeight: (.+)$/gm,
+  ),
+].map(([, name, fontFamily, lineHeight]) => ({ name, fontFamily, lineHeight }));
+
+describe.each([
+  { selector: '[lang]', body: 'body', isInTheme: (name: string) => !name.endsWith('-ja') },
+  { selector: ':lang(ja)', body: 'body-ja', isInTheme: (name: string) => name.endsWith('-ja') },
+])('$selector typography', ({ selector, body, isInTheme }) => {
+  const theme = cssTheme(selector);
+  const styles = documentedStyles.filter(({ name }) => isInTheme(name));
+
+  it('uses the font in DESIGN.md', () => {
+    expect(styles).toHaveLength(7);
+    expect(new Set(styles.map(({ fontFamily }) => fontFamily))).toEqual(
+      new Set([theme.fontFamily]),
+    );
+  });
+
+  it('uses the body line height in DESIGN.md', () => {
+    expect(styles.find(({ name }) => name === body)?.lineHeight).toBe(theme.bodyLineHeight);
+  });
+});
+
 describe.each<Scheme>(['light', 'dark'])('%s colors', (scheme) => {
   const palette = cssPalettes()[scheme];
 

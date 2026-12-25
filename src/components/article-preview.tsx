@@ -23,7 +23,9 @@ export const ArticlePreview = (props: {
         {t('preview.separator')}
         <time datetime={props.publishedAt}>{props.publishedLabel}</time>
       </p>
-      <p lang={props.language}>{props.excerpt}</p>
+      <p class={styles.excerpt} lang={props.language}>
+        {props.excerpt}
+      </p>
       <div class={styles.actions}>
         <ExternalLink primary href={props.originalUrl}>
           {t('preview.openOriginal')}

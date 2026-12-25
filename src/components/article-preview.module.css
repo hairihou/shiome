@@ -22,6 +22,10 @@
   line-height: var(--line-height-heading);
 }
 
+.excerpt {
+  line-height: var(--line-height-body);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

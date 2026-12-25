@@ -4,11 +4,15 @@
 @import './tokens.css';
 
 @layer base {
+  [lang] {
+    font-family: var(--font-family);
+  }
+
   body {
     background: var(--color-background);
     color: var(--color-text);
-    font-family: var(--font-family);
     line-height: var(--line-height-body);
+    text-autospace: normal;
     overflow-wrap: anywhere;
   }
 

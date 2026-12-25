@@ -30,37 +30,72 @@ colors:
     logo-accent: 'oklch(0.63 0.05 220)'
 typography:
   title:
-    fontFamily: system-ui
+    fontFamily: "'Segoe UI', system-ui, sans-serif"
+    fontSize: 2rem
+    fontWeight: 700
+    lineHeight: 1.5
+  title-ja:
+    fontFamily: "'Hiragino Sans', 'Noto Sans JP', sans-serif"
     fontSize: 2rem
     fontWeight: 700
     lineHeight: 1.5
   heading:
-    fontFamily: system-ui
+    fontFamily: "'Segoe UI', system-ui, sans-serif"
+    fontSize: 1.5rem
+    fontWeight: 700
+    lineHeight: 1.5
+  heading-ja:
+    fontFamily: "'Hiragino Sans', 'Noto Sans JP', sans-serif"
     fontSize: 1.5rem
     fontWeight: 700
     lineHeight: 1.5
   item:
-    fontFamily: system-ui
+    fontFamily: "'Segoe UI', system-ui, sans-serif"
+    fontSize: 1.125rem
+    fontWeight: 400
+    lineHeight: 1.5
+  item-ja:
+    fontFamily: "'Hiragino Sans', 'Noto Sans JP', sans-serif"
     fontSize: 1.125rem
     fontWeight: 400
     lineHeight: 1.5
   item-unread:
-    fontFamily: system-ui
+    fontFamily: "'Segoe UI', system-ui, sans-serif"
+    fontSize: 1.125rem
+    fontWeight: 700
+    lineHeight: 1.5
+  item-unread-ja:
+    fontFamily: "'Hiragino Sans', 'Noto Sans JP', sans-serif"
     fontSize: 1.125rem
     fontWeight: 700
     lineHeight: 1.5
   body:
-    fontFamily: system-ui
+    fontFamily: "'Segoe UI', system-ui, sans-serif"
+    fontSize: 1rem
+    fontWeight: 400
+    lineHeight: 1.6
+  body-ja:
+    fontFamily: "'Hiragino Sans', 'Noto Sans JP', sans-serif"
     fontSize: 1rem
     fontWeight: 400
     lineHeight: 1.8
   control:
-    fontFamily: system-ui
+    fontFamily: "'Segoe UI', system-ui, sans-serif"
+    fontSize: 0.875rem
+    fontWeight: 400
+    lineHeight: 1.5
+  control-ja:
+    fontFamily: "'Hiragino Sans', 'Noto Sans JP', sans-serif"
     fontSize: 0.875rem
     fontWeight: 400
     lineHeight: 1.5
   note:
-    fontFamily: system-ui
+    fontFamily: "'Segoe UI', system-ui, sans-serif"
+    fontSize: 0.8125rem
+    fontWeight: 400
+    lineHeight: 1.5
+  note-ja:
+    fontFamily: "'Hiragino Sans', 'Noto Sans JP', sans-serif"
     fontSize: 0.8125rem
     fontWeight: 400
     lineHeight: 1.5
@@ -188,7 +223,16 @@ An unread article below the boundary therefore keeps its dark, bold title. Light
 
 ## Typography
 
-The interface uses the system font in weights 400 and 700, and no web font is downloaded. The wordmark is drawn as paths, so it looks the same everywhere. Line heights are set for Japanese text.
+The interface uses fonts that come with the operating system, in weights 400 and 700, and no web font is downloaded. The wordmark is drawn as paths, so it looks the same everywhere.
+
+There are two typographic themes, chosen by the `lang` attribute. Text in Japanese uses the `-ja` tokens, and text in every other language uses the default ones. The page takes the interface language, and an article's title, feed name, and excerpt take the article's own, so both themes can appear in one list.
+
+| Theme    | macOS, iOS, iPadOS | Windows      | Android                           | Body line height |
+| -------- | ------------------ | ------------ | --------------------------------- | ---------------- |
+| Default  | San Francisco      | Segoe UI     | Roboto                            | 1.6              |
+| Japanese | Hiragino Sans      | Noto Sans JP | Noto Sans CJK JP, Roboto in Latin | 1.8              |
+
+Other systems, and Windows without Noto Sans JP, use the browser's `sans-serif`. Titles and controls have a line height of 1.5 in both themes, so rows in a mixed list are spaced evenly. Where Japanese meets Latin letters or digits, the browser adds the space (`text-autospace`), so never type one for looks. Before Android 15 the Japanese font has one weight, and the browser synthesizes the bold.
 
 ## Layout
 
@@ -234,7 +278,7 @@ Components are in `src/components/` and their CSS variables are in `@src/styles/
 - Do add a component only when a screen needs it, and add it to the catalog.
 - Do meet WCAG 2.2 AA in both color schemes.
 - Do put `role="list"` on a list without markers. The reset removes the markers, and Safari otherwise stops announcing it as a list.
-- Do pass the article's language, so titles and excerpts are read out correctly.
+- Do pass the article's language, so titles and excerpts get the right typographic theme and are read out correctly.
 - Don't show a state by color alone.
 - Don't use more than one primary button in a view.
 - Don't draw a thin wavy line on its own. The curve is always the edge of a filled region.
