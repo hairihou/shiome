@@ -2,13 +2,13 @@ packages:
   - '.'
   - '_packages/*'
 
-strictPeerDependencies: true
-
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
   vite-plus: 1.11.1
 overrides:
   vite@*: 'catalog:'
+
+strictPeerDependencies: true
 allowBuilds:
   esbuild: true
   workerd: true
