@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vite-plus/test';
 
 const design = readFileSync(new URL('../../DESIGN.md', import.meta.url), 'utf8');
 const tokens = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8');
+const logo = readFileSync(new URL('../assets/logo.svg', import.meta.url), 'utf8');
 
 type Scheme = 'light' | 'dark';
 type Palette = Map<string, string>;
@@ -32,6 +33,11 @@ const documentedPalette = (scheme: Scheme): Palette => {
   return new Map(
     [...block.matchAll(/^ {4}([\w-]+): '(.+)'$/gm)].map(([, name, value]) => [name, value]),
   );
+};
+
+const logoColors = (scheme: Scheme) => {
+  const [light, dark] = logo.split('@media (prefers-color-scheme: dark)');
+  return [...{ light, dark }[scheme].matchAll(/oklch\([^)]+\)/g)].map(([color]) => color);
 };
 
 const linearRgb = (color: string) => {
@@ -97,6 +103,10 @@ describe.each<Scheme>(['light', 'dark'])('%s colors', (scheme) => {
   it('match DESIGN.md', () => {
     expect(palette.size).toBeGreaterThan(0);
     expect(palette).toEqual(documentedPalette(scheme));
+  });
+
+  it('match the logo', () => {
+    expect(logoColors(scheme)).toEqual([palette.get('primary'), palette.get('logo-accent')]);
   });
 
   it.each([...palette])('%s is inside sRGB', (_name, color) => {

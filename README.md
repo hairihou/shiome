@@ -1,4 +1,4 @@
-# shiome
+<h1><img src="src/assets/logo.svg" alt="shiome" height="56" /></h1>
 
 A personal RSS reader. A single Cloudflare Worker serves a Solid SPA and a Hono API.
 
