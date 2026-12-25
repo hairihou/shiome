@@ -58,6 +58,36 @@ Browser -> Cloudflare Access -> Worker: SPA and /api/* -> D1
 - The list is ordered by `arrived_at`: the publication time for articles found by a feed's first fetch, and the fetch time after that. An article that a feed publishes late therefore still appears above the line.
 - The end of the previous visit is stored on the server, so desktop and phone share it.
 
+### Reading data in the browser
+
+Server data is a computation, not a state that components fill in. No component keeps its own `loading` or `error` flag for a read.
+
+- The URL holds the filters and the open article, so the URL decides what is fetched.
+- A changed filter keeps the current list on screen until the new one is ready, and then the list, its heading, and the current filter change together. `isPending` marks the wait.
+- Opening another article shows its loading state at once (`<Loading on={...}>`), because the previous article is not a useful stand-in.
+- Data the list should not wait for, such as unread counts, uses `createDeferred`.
+- `<Loading>` and `<Errored>` surround each region (list, preview, counts), so one failing region leaves the others usable.
+- A read takes its inputs before the first `await`, and aborts its request in `onCleanup` when a newer one replaces it.
+
+### Changing data in the browser
+
+A change whose result is known in advance is shown at once and sent in the background. Each one is an `action` that writes to a `createOptimisticStore`, sends the request, and refreshes the affected data. If the request fails, the write is undone without rollback code.
+
+| Action                                    | Shown before the server answers |
+| ----------------------------------------- | ------------------------------- |
+| mark as read or unread, one or all listed | the new read state              |
+| rename a feed, set its folders            | the new name or folders         |
+| unsubscribe                               | the feed leaves the list        |
+| subscribe by URL, fetch now               | only that it is in progress     |
+
+- With the unread filter on, an article marked as read stays in its place and takes the read style. It leaves the list when the page reloads or the filter changes, so rows never move while the user is choosing.
+- The result of the last row depends on another site, so it is never guessed.
+- An `action` uses `yield`, not `await`. A write after `await` falls outside the update.
+- A failed change is reported where the user made it, with a way to retry. `<Errored>` does not catch it, so the action or its caller does.
+- Leaving a screen does not cancel a change already sent.
+
+The OPML import is outside this model. It is a run that the user starts, with progress per feed, and it keeps its own state.
+
 ### Search
 
 Search covers titles and excerpts. It uses SQLite FTS5 with the trigram tokenizer, which matches Japanese without word segmentation but only from 3 characters. Shorter terms, including the many two-character Japanese words, use `LIKE`.
