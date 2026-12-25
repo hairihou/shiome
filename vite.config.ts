@@ -15,7 +15,6 @@ export default defineConfig({
       { name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' },
     ],
     settings: solidV2.settings,
-    categories: { correctness: 'error' },
     rules: {
       ...solidV2.rules,
       curly: 'error',
@@ -49,7 +48,7 @@ export default defineConfig({
       },
       { files: ['**/*.spec.ts'], rules: { 'typescript/no-non-null-assertion': 'off' } },
     ],
-    options: { typeAware: true, typeCheck: true },
+    options: { denyWarnings: true, typeAware: true, typeCheck: true },
   },
   plugins: lazyPlugins(() => [solid(), fileRoutes(), cloudflare()]),
   test: {
