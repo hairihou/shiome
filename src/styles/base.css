@@ -4,6 +4,10 @@
 @import './tokens.css';
 
 @layer base {
+  html {
+    scroll-padding-block-start: calc(var(--size-header) + var(--space-4));
+  }
+
   [lang] {
     font-family: var(--font-family);
   }

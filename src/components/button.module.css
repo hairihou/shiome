@@ -12,6 +12,14 @@
   line-height: var(--line-height-heading);
   text-decoration: none;
   cursor: pointer;
+  transition-property: background-color, scale;
+  transition-duration: var(--duration-feedback);
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled) {
+      scale: 0.97;
+    }
+  }
 
   &:hover:not(:disabled) {
     background: var(--color-selected);

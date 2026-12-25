@@ -1,16 +1,17 @@
 :root {
   color-scheme: light dark;
 
-  --color-background: light-dark(oklch(1 0 0), oklch(0.21 0.018 220));
-  --color-text: light-dark(oklch(0.3 0.02 220), oklch(0.97 0.01 220));
-  --color-text-muted: light-dark(oklch(0.45 0.02 220), oklch(0.78 0.02 220));
-  --color-primary: light-dark(oklch(0.4 0.055 220), oklch(0.87 0.022 220));
-  --color-on-primary: light-dark(oklch(1 0 0), oklch(0.21 0.018 220));
-  --color-selected: light-dark(oklch(0.9 0.03 220), oklch(0.35 0.045 220));
-  --color-seen-background: light-dark(oklch(0.94 0.013 220), oklch(0.29 0.03 220));
-  --color-control-border: light-dark(oklch(0.59 0.025 220), oklch(0.62 0.03 220));
-  --color-error: light-dark(oklch(0.47 0.16 25), oklch(0.79 0.09 25));
-  --color-logo-accent: light-dark(oklch(0.66 0.05 220), oklch(0.63 0.05 220));
+  --color-background: light-dark(oklch(1 0 0), oklch(0.21 0.03 235));
+  --color-raised: light-dark(oklch(1 0 0), oklch(0.26 0.036 235));
+  --color-text: light-dark(oklch(0.31 0.025 235), oklch(0.95 0.01 235));
+  --color-text-muted: light-dark(oklch(0.45 0.035 235), oklch(0.77 0.03 235));
+  --color-primary: light-dark(oklch(0.41 0.084 235), oklch(0.86 0.065 235));
+  --color-on-primary: light-dark(oklch(1 0 0), oklch(0.21 0.03 235));
+  --color-selected: light-dark(oklch(0.91 0.05 235), oklch(0.34 0.06 235));
+  --color-seen-background: light-dark(oklch(0.955 0.022 235), oklch(0.28 0.045 235));
+  --color-control-border: light-dark(oklch(0.6 0.045 235), oklch(0.61 0.045 235));
+  --color-error: light-dark(oklch(0.47 0.16 25), oklch(0.78 0.09 25));
+  --color-shadow: light-dark(oklch(0.41 0.084 235 / 0.16), oklch(0.1 0.02 235 / 0.5));
 
   --font-size-note: 0.8125rem;
   --font-size-control: 0.875rem;
@@ -31,8 +32,16 @@
 
   --size-control: 2.75rem;
   --size-reading: 40rem;
-  --radius-field: 0.5rem;
+  --size-header: 4rem;
+  --radius-field: 0.75rem;
+  --radius-surface: 1rem;
   --radius-control: 999px;
+
+  --shadow-raised: 0 0.25rem 1rem var(--color-shadow);
+
+  --layer-header: 1;
+
+  --duration-feedback: 150ms;
 }
 
 :root,

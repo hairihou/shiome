@@ -8,7 +8,7 @@ const logo = readFileSync(new URL('../assets/logo.svg', import.meta.url), 'utf8'
 type Scheme = 'light' | 'dark';
 type Palette = Map<string, string>;
 
-const surfaces = ['background', 'selected', 'seen-background'];
+const surfaces = ['background', 'raised', 'selected', 'seen-background'];
 
 const minimumContrast: Record<string, Record<Scheme, number>> = {
   text: { light: 10, dark: 10 },
@@ -122,7 +122,7 @@ describe.each<Scheme>(['light', 'dark'])('%s colors', (scheme) => {
   });
 
   it('match the logo', () => {
-    expect(logoColors(scheme)).toEqual([palette.get('primary'), palette.get('logo-accent')]);
+    expect(logoColors(scheme)).toEqual([palette.get('primary')]);
   });
 
   it.each([...palette])('%s is inside sRGB', (_name, color) => {
@@ -140,12 +140,6 @@ describe.each<Scheme>(['light', 'dark'])('%s colors', (scheme) => {
     expect(contrast(colorOf(palette, name), colorOf(palette, surface))).toBeGreaterThanOrEqual(
       minimum,
     );
-  });
-
-  it('logo-accent on background reaches its target', () => {
-    expect(
-      contrast(colorOf(palette, 'logo-accent'), colorOf(palette, 'background')),
-    ).toBeGreaterThanOrEqual({ light: 3, dark: 5 }[scheme]);
   });
 
   it('on-primary on primary is at least 4.5:1', () => {

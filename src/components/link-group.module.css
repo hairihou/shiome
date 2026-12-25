@@ -13,6 +13,8 @@
   color: var(--color-text-muted);
   font-size: var(--font-size-control);
   text-decoration: none;
+  transition-property: background-color, color;
+  transition-duration: var(--duration-feedback);
 
   &:hover {
     color: var(--color-text);

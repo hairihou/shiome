@@ -11,6 +11,7 @@ import styles from './catalog.module.css';
 
 const colors = [
   'background',
+  'raised',
   'text',
   'text-muted',
   'primary',
@@ -19,7 +20,6 @@ const colors = [
   'seen-background',
   'control-border',
   'error',
-  'logo-accent',
 ];
 
 const fontSizes = ['title', 'heading', 'item', 'body', 'control', 'note'];

@@ -1,4 +1,4 @@
-<h1><img src="src/assets/logo.svg" alt="shiome" height="42" /></h1>
+<h1><img src="src/assets/logo.svg" alt="shiome" height="48" /></h1>
 
 A personal RSS reader.
 

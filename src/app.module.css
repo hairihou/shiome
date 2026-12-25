@@ -2,8 +2,18 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4) var(--space-6);
-  padding: var(--space-4) var(--space-6) 0;
+  justify-content: space-between;
+  gap: 0 var(--space-2);
+  min-block-size: var(--size-header);
+  padding-inline: var(--space-6);
+  background: var(--color-raised);
+  box-shadow: var(--shadow-raised);
+
+  @media (min-width: 22.5rem) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--layer-header);
+  }
 }
 
 .home {

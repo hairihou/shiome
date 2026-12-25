@@ -4,7 +4,11 @@ import { t } from '../i18n/translate.ts';
 import styles from './article-list.module.css';
 
 export const ArticleList = (props: { children: JSX.Element }): JSX.Element => {
-  return <ul role="list">{props.children}</ul>;
+  return (
+    <ul role="list" class={styles.list}>
+      {props.children}
+    </ul>
+  );
 };
 
 export const ArticleRow = (props: {

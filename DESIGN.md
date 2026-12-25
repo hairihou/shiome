@@ -2,32 +2,31 @@
 version: alpha
 name: shiome
 description: The sea seen from above, in one hue, where a tide line separates two tones.
-omitted:
-  - section: motion
-    reason: Nothing in the interface moves.
 colors:
   light:
     background: 'oklch(1 0 0)'
-    text: 'oklch(0.3 0.02 220)'
-    text-muted: 'oklch(0.45 0.02 220)'
-    primary: 'oklch(0.4 0.055 220)'
+    raised: 'oklch(1 0 0)'
+    text: 'oklch(0.31 0.025 235)'
+    text-muted: 'oklch(0.45 0.035 235)'
+    primary: 'oklch(0.41 0.084 235)'
     on-primary: 'oklch(1 0 0)'
-    selected: 'oklch(0.9 0.03 220)'
-    seen-background: 'oklch(0.94 0.013 220)'
-    control-border: 'oklch(0.59 0.025 220)'
+    selected: 'oklch(0.91 0.05 235)'
+    seen-background: 'oklch(0.955 0.022 235)'
+    control-border: 'oklch(0.6 0.045 235)'
     error: 'oklch(0.47 0.16 25)'
-    logo-accent: 'oklch(0.66 0.05 220)'
+    shadow: 'oklch(0.41 0.084 235 / 0.16)'
   dark:
-    background: 'oklch(0.21 0.018 220)'
-    text: 'oklch(0.97 0.01 220)'
-    text-muted: 'oklch(0.78 0.02 220)'
-    primary: 'oklch(0.87 0.022 220)'
-    on-primary: 'oklch(0.21 0.018 220)'
-    selected: 'oklch(0.35 0.045 220)'
-    seen-background: 'oklch(0.29 0.03 220)'
-    control-border: 'oklch(0.62 0.03 220)'
-    error: 'oklch(0.79 0.09 25)'
-    logo-accent: 'oklch(0.63 0.05 220)'
+    background: 'oklch(0.21 0.03 235)'
+    raised: 'oklch(0.26 0.036 235)'
+    text: 'oklch(0.95 0.01 235)'
+    text-muted: 'oklch(0.77 0.03 235)'
+    primary: 'oklch(0.86 0.065 235)'
+    on-primary: 'oklch(0.21 0.03 235)'
+    selected: 'oklch(0.34 0.06 235)'
+    seen-background: 'oklch(0.28 0.045 235)'
+    control-border: 'oklch(0.61 0.045 235)'
+    error: 'oklch(0.78 0.09 25)'
+    shadow: 'oklch(0.1 0.02 235 / 0.5)'
 typography:
   title:
     fontFamily: "'Segoe UI', system-ui, sans-serif"
@@ -107,7 +106,8 @@ spacing:
   '6': 1.5rem
   '10': 2.5rem
 rounded:
-  field: 0.5rem
+  field: 0.75rem
+  surface: 1rem
   control: 999px
 components:
   button:
@@ -185,7 +185,7 @@ components:
 
 shiome is a personal RSS reader for finding and choosing articles. The name comes from _shiome_, the Japanese word for the line where two currents meet. Seen from above it is one sea in two slightly different tones, and the interface shows the same edge between what arrived since the previous visit and what was there before.
 
-The page is calm and mostly text. Color carries information about articles and is not used as decoration.
+The page is calm, friendly, and mostly text. Color carries information about articles and is not used as decoration.
 
 ## Colors
 
@@ -193,14 +193,15 @@ The interface uses one hue. Roles differ in lightness and chroma, and only error
 
 - **Primary:** the logo, the title of the open article, the current link, the boundary heading, and the one main action in a view.
 - **Text muted:** read articles, feed names, and times.
+- **Raised:** the header and the article preview. It equals the background in the light scheme and is lighter than it in the dark scheme.
 - **Seen background:** the region of articles from before the previous visit.
 - **Selected:** the open article, the current link, and the hovered row. The fill is faint, so the open article and the current link are also underlined.
 - **Control border:** the outline of buttons and fields, at least 3:1 against the background.
-- **Logo accent:** the lighter half of the mark, used nowhere else.
+- **Shadow:** the shadow under raised surfaces.
 
 Every color is an OKLCH value built from a hue, a chroma, and a target contrast:
 
-- Hue: 220 for everything except errors, which use 25.
+- Hue: 235 for everything except errors, which use 25.
 - Chroma: fixed per role, inside sRGB.
 - Lightness: solved, not picked. In the light scheme it is the highest 0.01 step that reaches the target on every surface it is used on, and in the dark scheme the lowest.
 
@@ -210,9 +211,8 @@ Every color is an OKLCH value built from a hue, a chroma, and a target contrast:
 | primary           | 6.5:1         | 7.5:1        |
 | text-muted, error | 5.5:1         | 5.5:1        |
 | control-border    | 3:1           | 3:1          |
-| logo-accent       | 3:1           | 5:1          |
 
-The surfaces are `background`, `selected`, and `seen-background`, and their lightness is fixed. The logo appears only on `background`. `on-primary` equals `background`. `src/styles/tokens.spec.ts` checks the targets, the sRGB gamut, and that this file matches `tokens.css`.
+The surfaces are `background`, `raised`, `selected`, and `seen-background`, and their lightness is fixed. `on-primary` equals `background`. `src/styles/tokens.spec.ts` checks the targets, the sRGB gamut, and that this file matches `tokens.css`.
 
 Two facts about an article are shown separately:
 
@@ -236,18 +236,31 @@ Other systems, and Windows without Noto Sans JP, use the browser's `sans-serif`.
 
 ## Layout
 
-- Lists run to the edge of their column, so a selected row fills it.
+- Rows are inset from the edge of their column, and their text lines up with the text around the list.
 - Text in the preview is at most 40rem wide.
 - Groups are separated by space, without divider lines. The boundary between visits is the curved edge of a filled region.
 - Controls are at least 2.75rem high for touch.
+- The header stays at the top while the page scrolls, except below 22.5rem, where it can wrap to two lines. The page has scroll padding of its height, so it never covers the focused element.
 
 ## Elevation & Depth
 
-The interface is flat, with no shadows. The open article is marked by a fill and an underline.
+There are two levels, the page and what is raised above it. The header and the article preview are raised, with one shared shadow. In the dark scheme, where a shadow is hard to see, they also have a lighter surface.
+
+Elevation shows what sits above the page, never which item is selected. The open article is marked by a fill and an underline.
+
+Stacking order comes from the `--layer-*` tokens. The header is the only layer.
+
+## Motion
+
+Motion is feedback for the user's own action, and it takes 150ms.
+
+- Colors fade on hover, on selection, and when an article becomes read.
+- A pressed button shrinks slightly, unless the system asks for reduced motion.
+- Nothing moves when the page loads or scrolls.
 
 ## Shapes
 
-Buttons and links in a group are pills. Fields have a small radius. Regions and rows have square corners.
+Buttons and links in a group are pills. Fields have a small radius, and rows and the article preview a larger one. The header and the region of earlier articles run to the edge and have square corners.
 
 ## Voice & Content Strategy
 
@@ -262,7 +275,7 @@ Buttons and links in a group are pills. Fields have a small radius. Regions and 
 
 Components are in `src/components/` and their CSS variables are in `@src/styles/tokens.css`. Run `vp dev` and open `/catalog` to see them in both color schemes.
 
-- **Logo:** `@src/components/logo.tsx`, which shows `src/assets/logo.svg`, the mark and the wordmark in one file that the README also uses. The file holds its own light and dark colors. `public/favicon.svg` uses the paths of the mark
+- **Logo:** `@src/components/logo.tsx`, which shows `src/assets/logo.svg`, the mark and the wordmark in one file that the README also uses. The mark is a rounded square in one flat color, and the gap across it is the tide line. The file holds its own light and dark colors. `public/favicon.svg` uses the paths of the mark
 - **Button, ExternalLink:** `@src/components/button.tsx`
 - **Page:** `@src/components/page.tsx`, the main region and its heading
 - **LinkGroup:** `@src/components/link-group.tsx`, for navigation and for filters held in the URL
@@ -282,6 +295,8 @@ Components are in `src/components/` and their CSS variables are in `@src/styles/
 - Don't show a state by color alone.
 - Don't use more than one primary button in a view.
 - Don't draw a thin wavy line on its own. The curve is always the edge of a filled region.
+- Don't use gradients, in the logo or in the interface.
 - Don't color part of the wordmark. It then reads as two words.
 - Don't use the curved edge for anything other than the boundary between visits.
+- Don't write a `z-index` number in a component. Add a layer token.
 - Don't change a row's size when it is selected or hovered.

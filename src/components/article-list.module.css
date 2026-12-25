@@ -1,10 +1,17 @@
+.list {
+  padding-inline: var(--space-3);
+}
+
 .row {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: var(--space-3) var(--space-6);
+  padding: var(--space-3);
+  border-radius: var(--radius-surface);
   color: var(--color-text-muted);
   text-decoration: none;
+  transition-property: background-color;
+  transition-duration: var(--duration-feedback);
 
   &:hover,
   &[aria-current] {
@@ -19,6 +26,8 @@
 .title {
   font-size: var(--font-size-item);
   line-height: var(--line-height-heading);
+  transition-property: color;
+  transition-duration: var(--duration-feedback);
 }
 
 .row[aria-current] .title {
