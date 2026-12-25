@@ -8,3 +8,7 @@ hk install --mise # once per clone
 pnpm install
 vp dev
 ```
+
+## License
+
+All rights reserved. The source is public for reference only.
