@@ -1,3 +1,4 @@
+import { ParseError } from 'feedsmith';
 import { describe, expect, it } from 'vite-plus/test';
 import { parseSubscriptions } from './subscriptions.ts';
 
@@ -34,6 +35,6 @@ describe('parseSubscriptions', () => {
   });
 
   it('throws when the file is not OPML', () => {
-    expect(() => parseSubscriptions('<html></html>')).toThrow();
+    expect(() => parseSubscriptions('<html></html>')).toThrow(ParseError);
   });
 });

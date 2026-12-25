@@ -147,7 +147,7 @@ export const OpmlImport = () => {
           error={fileError()}
           onChange={(event) => void openFile(event.currentTarget.files?.[0])}
         />
-        <p role="status">{summary()}</p>
+        <output>{summary()}</output>
         <Show when={feeds.length > 0}>
           <progress
             class={styles.progress}

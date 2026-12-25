@@ -8,19 +8,22 @@ import { defineConfig, lazyPlugins } from 'vite-plus';
 export default defineConfig({
   fmt: { singleQuote: true, sortPackageJson: { sortScripts: true } },
   lint: {
-    plugins: ['typescript', 'unicorn', 'oxc', 'import'],
+    plugins: ['import', 'jsx-a11y', 'oxc', 'typescript', 'unicorn', 'vitest'],
     jsPlugins: [
       'eslint-plugin-solid',
       'oxlint-plugin-shiome',
       { name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' },
     ],
     settings: solidV2.settings,
+    categories: { correctness: 'error' },
     rules: {
       ...solidV2.rules,
       curly: 'error',
       'func-style': 'error',
       'import/no-default-export': 'error',
       'import/no-mutable-exports': 'error',
+      'jsx-a11y/control-has-associated-label': ['error', { depth: 3 }],
+      'jsx-a11y/no-redundant-roles': ['error', { ul: ['list'] }],
       'no-restricted-imports': ['error', { patterns: ['@/*', '~/*'] }],
       'prefer-arrow-callback': 'error',
       'typescript/no-non-null-assertion': 'error',
