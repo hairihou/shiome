@@ -1,3 +1,4 @@
+import type { ESTree } from 'vite-plus/lint/plugins';
 import { defineRule } from 'vite-plus/lint/plugins';
 
 export const constantNaming = defineRule({
@@ -33,13 +34,12 @@ export const constantNaming = defineRule({
         }
         const statement =
           node.parent.parent.type === 'ExportNamedDeclaration' ? node.parent.parent : node.parent;
-        const siblings: unknown[] =
-          'body' in statement.parent ? [statement.parent.body].flat() : [];
-        const next = siblings[siblings.indexOf(statement) + 1] as Statement | undefined;
-        const declaration = next?.declaration ?? next;
+        const siblings = statementsIn(statement.parent);
+        const next = siblings[siblings.findIndex((sibling) => sibling === statement) + 1];
+        const declaration = next?.type === 'ExportNamedDeclaration' ? next.declaration : next;
         const isAttached =
           declaration?.type === 'TSTypeAliasDeclaration' &&
-          declaration.id?.name === name &&
+          declaration.id.name === name &&
           next?.loc.start.line === statement.loc.end.line + 1;
         if (!isAttached) {
           context.report({ node: node.id, messageId: 'detachedType', data: { name } });
@@ -60,12 +60,12 @@ export const constantNaming = defineRule({
   },
 });
 
-type Statement = {
-  type: string;
-  id?: { name?: string };
-  declaration?: Statement | null;
-  loc: { start: { line: number } };
-};
+const statementsIn = (container: ESTree.Node): readonly ESTree.Node[] =>
+  container.type === 'Program' ||
+  container.type === 'BlockStatement' ||
+  container.type === 'TSModuleBlock'
+    ? container.body
+    : [];
 
 const buildsNamedValue = (value: { type: string } | null): boolean =>
   ['ArrowFunctionExpression', 'CallExpression', 'ClassExpression', 'FunctionExpression'].includes(

@@ -4,12 +4,12 @@ import type { FeedCheckResultData } from '../shared/feed-check.ts';
 const timeoutMs = 15_000;
 const maxBytes = 5 * 1024 * 1024;
 
-const readUpTo = async (response: Response, maxBytes: number): Promise<Uint8Array | null> => {
+const readUpTo = async (response: Response, limit: number): Promise<Uint8Array | null> => {
   const chunks: Uint8Array[] = [];
   let size = 0;
   for await (const chunk of response.body ?? []) {
     size += chunk.byteLength;
-    if (size > maxBytes) {
+    if (size > limit) {
       return null;
     }
     chunks.push(chunk);

@@ -118,17 +118,18 @@ export const OpmlImport = (): JSX.Element => {
 
     const remaining = urls.entries();
     const checkRemaining = async (): Promise<void> => {
-      for (const [index, url] of remaining) {
-        if (signal.aborted) {
-          return;
-        }
-        setOutcome(index, 'checking');
-        const outcome = await requestFeedCheck(url, signal);
-        if (signal.aborted) {
-          return;
-        }
-        setOutcome(index, outcome);
+      const next = remaining.next();
+      if (next.done || signal.aborted) {
+        return;
       }
+      const [index, url] = next.value;
+      setOutcome(index, 'checking');
+      const outcome = await requestFeedCheck(url, signal);
+      if (signal.aborted) {
+        return;
+      }
+      setOutcome(index, outcome);
+      await checkRemaining();
     };
     await Promise.all(Array.from({ length: concurrentChecks }, checkRemaining));
     if (!signal.aborted) {

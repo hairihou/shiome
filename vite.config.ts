@@ -14,6 +14,7 @@ export default defineConfig({
       'oxlint-plugin-shiome',
       { name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' },
     ],
+    categories: { correctness: 'error', suspicious: 'error', perf: 'error' },
     settings: solidV2.settings,
     rules: {
       ...solidV2.rules,
@@ -21,6 +22,7 @@ export default defineConfig({
       'func-style': 'error',
       'import/no-default-export': 'error',
       'import/no-mutable-exports': 'error',
+      'import/no-unassigned-import': ['error', { allow: ['**/*.css'] }],
       'jsx-a11y/control-has-associated-label': ['error', { depth: 3 }],
       'jsx-a11y/no-redundant-roles': ['error', { ul: ['list'] }],
       'prefer-arrow-callback': 'error',

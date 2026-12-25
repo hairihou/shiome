@@ -1,3 +1,4 @@
+import type { ESTree } from 'vite-plus/lint/plugins';
 import { defineRule } from 'vite-plus/lint/plugins';
 
 export const valibotTrim = defineRule({
@@ -9,18 +10,23 @@ export const valibotTrim = defineRule({
     const namespaces = new Set<string>();
     const functions = new Map<string, string>();
 
-    const calledFunction = (node: unknown): string | undefined => {
-      const { type, callee } = node as { type?: string; callee?: Callee };
-      if (type !== 'CallExpression' || !callee) {
+    const calledFunction = (node: ESTree.Node): string | undefined => {
+      if (node.type !== 'CallExpression') {
         return undefined;
       }
+      const { callee } = node;
       if (callee.type === 'Identifier') {
-        return functions.get(callee.name ?? '');
+        return functions.get(callee.name);
       }
-      if (callee.type !== 'MemberExpression' || !namespaces.has(callee.object?.name ?? '')) {
+      if (
+        callee.type !== 'MemberExpression' ||
+        callee.object.type !== 'Identifier' ||
+        !namespaces.has(callee.object.name) ||
+        callee.property.type !== 'Identifier'
+      ) {
         return undefined;
       }
-      return callee.property?.name;
+      return callee.property.name;
     };
 
     return {
@@ -42,11 +48,12 @@ export const valibotTrim = defineRule({
           return;
         }
         const { parent } = node;
+        const [first, second] = parent.type === 'CallExpression' ? parent.arguments : [];
         const isTrimmed =
-          parent.type === 'CallExpression' &&
           ['pipe', 'pipeAsync'].includes(calledFunction(parent) ?? '') &&
-          parent.arguments[0] === node &&
-          calledFunction(parent.arguments[1] ?? {}) === 'trim';
+          first === node &&
+          second !== undefined &&
+          calledFunction(second) === 'trim';
         if (!isTrimmed) {
           context.report({ node, messageId: 'missingTrim' });
         }
@@ -54,10 +61,3 @@ export const valibotTrim = defineRule({
     };
   },
 });
-
-type Callee = {
-  type: string;
-  name?: string;
-  object?: { name?: string };
-  property?: { name?: string };
-};

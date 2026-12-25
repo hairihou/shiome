@@ -70,7 +70,7 @@ const luminance = (color: string): number => {
 };
 
 const contrast = (first: string, second: string): number => {
-  const [darker, lighter] = [luminance(first), luminance(second)].sort((a, b) => a - b);
+  const [darker, lighter] = [luminance(first), luminance(second)].toSorted((a, b) => a - b);
   return (lighter + 0.05) / (darker + 0.05);
 };
 
