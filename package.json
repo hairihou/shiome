@@ -13,7 +13,7 @@
     "@solidjs/router": "^2.0.1",
     "@solidjs/web": "^2.0.6",
     "feedsmith": "^3.1.0",
-    "hono": "^5.0.5",
+    "hono": "^5.0.6",
     "solid-js": "^2.0.6",
     "valibot": "^1.6.0"
   },
